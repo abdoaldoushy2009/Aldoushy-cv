@@ -206,6 +206,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
 
     // مناطق ممنوعة: الهيدر واللوجو، وعمود الكلام، وصورة الدكتور
     var keepouts = [];
+    var headerBox = null;
 
     function updateKeepouts() {
         var list = [];
@@ -217,6 +218,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             list.push({ x0: b.left - 16, y0: b.top - 16, x1: b.right + 16, y1: b.bottom + 16 });
         }
         keepouts = list;
+        var hb = document.querySelector("header");
+        headerBox = hb ? hb.getBoundingClientRect() : null;
     }
 
     function insideKeepout(cx, cy) {
@@ -476,8 +479,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             if (s.tx < -s.w || s.tx > W || s.ty < -s.h || s.ty > H) wander(s);
             var kf = keepoutForce(s);
             if (kf[0] || kf[1]) {
-                s.vx += kf[0] * 300 * dt;
-                s.vy += kf[1] * 300 * dt;
+                s.vx += kf[0] * 520 * dt;
+                s.vy += kf[1] * 520 * dt;
             }
 
             var gx = s.tx - s.x;
@@ -530,6 +533,31 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         } else {
                             var sv = (dyc < 0 ? -1 : 1) * oy * 0.35;
                             A.y += sv; B.y -= sv;
+                        }
+                    }
+                }
+            }
+        }
+        for (var pass2 = 0; pass2 < 2; pass2++) {
+            for (var q = 0; q < sprites.length; q++) {
+                var Q = sprites[q];
+                if (headerBox && headerBox.height > 10) {
+                    var top = headerBox.bottom + 6;
+                    if (Q.y < top && Q.y + Q.h > headerBox.top) {
+                        Q.y = top;
+                        if (Q.vy < 0) Q.vy = 0;
+                    }
+                }
+                for (var r = 0; r < keepouts.length; r++) {
+                    var K = keepouts[r];
+                    if (headerBox && Math.abs(K.y0 - (headerBox.top - 16)) < 2) continue;
+                    var ox2 = Math.min(Q.x + Q.w, K.x1) - Math.max(Q.x, K.x0);
+                    var oy2 = Math.min(Q.y + Q.h, K.y1) - Math.max(Q.y, K.y0);
+                    if (ox2 > 0 && oy2 > 0) {
+                        if (ox2 < oy2) {
+                            Q.x += (Q.x + Q.w / 2 < (K.x0 + K.x1) / 2 ? -1 : 1) * ox2 * 0.3;
+                        } else {
+                            Q.y += (Q.y + Q.h / 2 < (K.y0 + K.y1) / 2 ? -1 : 1) * oy2 * 0.3;
                         }
                     }
                 }
