@@ -1032,7 +1032,7 @@ img{
     left: 0;
     width: 72px;
     height: 42px;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     opacity: 0.5;
     will-change: transform;
