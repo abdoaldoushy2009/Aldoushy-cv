@@ -322,6 +322,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             var cx = s.x + s.w / 2;
             var cy = s.y + s.h / 2;
             var j, o, dx, dy, d, wgt;
+            var gd0 = Math.sqrt((s.tx - s.x) * (s.tx - s.x) + (s.ty - s.y) * (s.ty - s.y));
 
             if (s.cool > 0) s.cool -= dt;
             if (s.alert > 0) s.alert -= dt;
@@ -383,7 +384,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         s.ty = s.y - (pdy / pd) * 380;
                         s.wait = 0.45;
                     }
-                } else if (s.cool <= 0 && s.wait <= 0) {
+                } else if (s.cool <= 0 && s.wait <= 0 && gd0 < 26) {
                     wander(s);
                 }
             } else if (s.role === "prey") {
@@ -437,10 +438,10 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     s.ty = Math.min(Math.max(ey, pad2), Math.max(pad2, H - s.h - pad2));
                     s.wait = 0;
                     s.alert = Math.max(s.alert, 0.5);
-                } else if (s.alert <= 0 && s.wait <= 0) {
+                } else if (s.alert <= 0 && s.wait <= 0 && gd0 < 26) {
                     wander(s);
                 }
-            } else if (s.wait <= 0) {
+            } else if (s.wait <= 0 && gd0 < 26) {
                 wander(s);
             }
 
@@ -468,6 +469,10 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             s.x += s.vx * dt;
             s.y += s.vy * dt;
             clamp(s);
+            var moved = Math.abs(s.x - (s.px || 0)) + Math.abs(s.y - (s.py || 0));
+            s.px = s.x; s.py = s.y;
+            if (moved < 0.8 && gd0 > 26) s.stillT = (s.stillT || 0) + dt; else s.stillT = 0;
+            if (s.stillT > 1.5) { wander(s); s.stillT = 0; }
 
             var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
             var freq = (s.role === "hunter" ? 0.8 + Math.min(1.7, speed / 130) : 0.7 + Math.min(2.1, speed / 90)) * s.wobble;
