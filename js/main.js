@@ -112,3 +112,57 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     measure();
     update();
 })();
+
+// نموذج التواصل: يفتح برنامج البريد عند الزائر ومكتوب فيه عنوان المستلم
+(function () {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    var note = document.getElementById("form-note");
+    var TO = "aldoushy@gmail.com";
+
+    function say(text, isError) {
+        if (!note) return;
+        note.textContent = text;
+        if (isError) {
+            note.classList.add("is-error");
+        } else {
+            note.classList.remove("is-error");
+        }
+    }
+
+    function value(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        return el ? el.value.trim() : "";
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var honey = form.querySelector('[name="_honey"]');
+        if (honey && honey.value) {
+            return;
+        }
+        var name = value("name");
+        var email = value("email");
+        var phone = value("mobile_number");
+        var subject = value("subject");
+        var message = value("message");
+        if (!name || !email || !message) {
+            say("Please fill in your name, your email and a message.", true);
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            say("That email address does not look right. Please check it.", true);
+            return;
+        }
+        var lines = ["Name: " + name, "Email: " + email];
+        if (phone) {
+            lines.push("Mobile: " + phone);
+        }
+        lines.push("", message);
+        var href = "mailto:" + TO +
+            "?subject=" + encodeURIComponent(subject || ("Message from " + name + " via the CV page")) +
+            "&body=" + encodeURIComponent(lines.join("\n"));
+        say("Opening your mail app with this message ready to send to " + TO + ". Nothing has been sent yet - press Send in your mail app.");
+        window.location.href = href;
+    });
+})();
