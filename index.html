@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=9">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -33,44 +33,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- مؤشر العمق: سلحفاة تنزل مع الصفحة وفقاعات تصعد -->
     <aside class="sea" aria-hidden="true">
         <div class="sea__rig" id="sea-rig">
-            <span class="sea__photo"><img src="img/sea/turtle.jpg" alt="" width="256" height="256" decoding="async"></span>
-            <div class="sea__readout">
-                <span class="sea__label">DEPTH</span>
-                <span class="sea__depth" id="sea-depth">0 m</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- فقاعات كرتونية تصعد في الصفحة كلها -->
-    <div class="bubbles" id="bubbles" aria-hidden="true">
-        <span class="bubble" style="--x:5%;--y:72%;--s:26px;--d:32s;--delay:-2s;--sway:26px"></span>
-        <span class="bubble" style="--x:14%;--y:38%;--s:16px;--d:26s;--delay:-9s;--sway:-18px"></span>
-        <span class="bubble" style="--x:22%;--y:84%;--s:34px;--d:40s;--delay:-15s;--sway:22px"></span>
-        <span class="bubble" style="--x:31%;--y:18%;--s:14px;--d:24s;--delay:-5s;--sway:-14px"></span>
-        <span class="bubble" style="--x:39%;--y:60%;--s:22px;--d:34s;--delay:-21s;--sway:20px"></span>
-        <span class="bubble" style="--x:47%;--y:92%;--s:18px;--d:29s;--delay:-12s;--sway:-24px"></span>
-        <span class="bubble" style="--x:56%;--y:44%;--s:30px;--d:38s;--delay:-7s;--sway:18px"></span>
-        <span class="bubble" style="--x:64%;--y:76%;--s:15px;--d:27s;--delay:-18s;--sway:-16px"></span>
-        <span class="bubble" style="--x:71%;--y:26%;--s:24px;--d:35s;--delay:-3s;--sway:28px"></span>
-        <span class="bubble" style="--x:79%;--y:66%;--s:12px;--d:23s;--delay:-14s;--sway:-20px"></span>
-        <span class="bubble" style="--x:86%;--y:88%;--s:28px;--d:41s;--delay:-25s;--sway:16px"></span>
-        <span class="bubble" style="--x:92%;--y:34%;--s:20px;--d:31s;--delay:-10s;--sway:-22px"></span>
-        <span class="bubble" style="--x:18%;--y:12%;--s:11px;--d:22s;--delay:-16s;--sway:12px"></span>
-        <span class="bubble" style="--x:68%;--y:54%;--s:13px;--d:25s;--delay:-19s;--sway:-12px"></span>
-    </div>
-
-    <!-- صور الكائنات: CC0 / ملكية عامة
-         turtle: rawpixel CC0 - jelly: Wikimedia (W.carter, CC0) - squid: Wikimedia public domain
-         lantern: Smithsonian NMNH CC0 - angler: Wikimedia CC0 (Waikiki Aquarium) -->
-    
-
- <div class="message">
-                <h1>make your phone landscape View</h1>
-                <img src="img/rotate_16723708.png" alt="" class="lanscape">
-  </div>
-    
-   <div class="bg-lines">
-        <span></span>
+            <svg class="sea__turtle" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="27" cy="24" rx="16" ry="12" fill="#00b7ff" fill-opacity="0.14"/>
+                        <path d="M27 12v24M16.5 17.5c6.5 4 14.5 4 21 0M16.5 30.5c6.5-4 14.5-4 21 0" stroke-width="1.2" opacity="0.65"/>
+                        <circle cx="48" cy="24" r="6" fill="#00b7ff" fill-opacity="0.14"/>
+                        <circle cx="50" cy="22.5" r="1.1" fill="#00b7ff" stroke="none"/>
+                        <ellipse cx="18" cy="10" rx="6" ry="3" transform="rotate(-28 18 10)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="18" cy="38" rx="6" ry="3" transform="rotate(28 18 38)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="36" cy="11" rx="5" ry="2.6" transform="rotate(22 36 11)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="36" cy="37" rx="5" ry="2.6" transform="rotate(-22 36 37)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <path d="M11 24H4"/>
+                    </g>
+                </svg>
         <span></span>
         <span></span>
         <span></span>
@@ -128,7 +103,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="about" id="education">
         <div class="burst-layer" aria-hidden="true"></div>
         <div class="sea-fauna fauna--jelly">
-            <img src="img/sea/jelly.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+            <svg viewBox="0 0 80 100" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 46c0-19 14-34 32-34s32 15 32 34c-10 6-21 9-32 9S18 52 8 46z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M22 53c-2 11 2 17 0 26M33 55c-2 13 2 19 0 28M47 55c-2 13 2 19 0 28M58 53c-2 11 2 17 0 26" stroke-width="1.5" opacity="0.75"/>
+                </g>
+            </svg>
         </div>
         <div class="container">
             <div class="div_text">
@@ -181,7 +161,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="services" id="Former">
         <div class="burst-layer" aria-hidden="true"></div>
         <div class="sea-fauna fauna--squid">
-            <img src="img/sea/squid.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+            <svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M40 6c8 0 14 12 14 26 0 10-6 17-14 17s-14-7-14-17C26 18 32 6 40 6z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M27 16l-9-9 9 4zM53 16l9-9-9 4z" stroke-width="1.8"/>
+                    <circle cx="34" cy="30" r="1.6" fill="#00b7ff" stroke="none"/>
+                    <circle cx="46" cy="30" r="1.6" fill="#00b7ff" stroke="none"/>
+                    <path d="M33 49c-3 12-7 20-11 26M38 49c-1 13-2 23-3 31M46 49c1 13 2 23 3 31M51 49c3 12 7 20 11 26" stroke-width="1.4" opacity="0.8"/>
+                </g>
+            </svg>
         </div>
         <div class="container">
             <div class="top_section">
@@ -242,7 +230,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="projects" id="some">
         <div class="burst-layer" aria-hidden="true"></div>
         <div class="sea-fauna fauna--lantern">
-            <img src="img/sea/lantern.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+            <svg viewBox="0 0 110 70" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 36c12-14 34-20 52-12 8 4 12 8 12 12s-4 8-12 12c-18 8-40 2-52-12z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M18 36L4 22v28z" stroke-width="1.8"/>
+                    <circle cx="76" cy="31" r="2.2" fill="#00b7ff" stroke="none"/>
+                    <circle cx="86" cy="45" r="3.4" fill="#00b7ff" fill-opacity="0.35" stroke-width="1.2"/>
+                </g>
+            </svg>
         </div>
         <div class="container">
             <div class="top_section">
@@ -364,7 +359,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="contact" id="contact">
         <div class="burst-layer" aria-hidden="true"></div>
         <div class="sea-fauna fauna--angler">
-            <img src="img/sea/angler.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+            <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 44c0-15 17-26 37-26 17 0 30 9 35 20 4-3 8-6 12-10-2 8-2 12 0 20-4-4-8-7-12-10-5 11-18 20-35 20-20 0-37-11-37-14z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M84 34l4 4-4 4 4 4-4 4" stroke-width="1.3"/>
+                    <path d="M32 19c-3-8 3-15 12-15" stroke-width="1.8"/>
+                    <circle cx="46" cy="3" r="4" fill="#00b7ff" fill-opacity="0.4" stroke-width="1.5"/>
+                    <circle cx="62" cy="33" r="2" fill="#00b7ff" stroke="none"/>
+                </g>
+            </svg>
         </div>
         <div class="top_section">
             <h2>Contact <span>Me</span></h2>
@@ -441,7 +444,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=8"></script>
+    <script src="js/main.js?v=9"></script>
 
 
 
