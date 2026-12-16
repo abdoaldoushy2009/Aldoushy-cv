@@ -237,7 +237,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
             if (!keepoutPush(s.tx + s.w / 2, s.ty + s.h / 2)) break;
         }
-        s.wait = 0.3 + Math.random() * 1.9;
+        s.wait = s.dwell + Math.random() * 1.6;
     }
 
     function draw(s) {
@@ -282,6 +282,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             cool: 0,
             flip: 1,
             pitch: 0,
+            speedMul: 0.8 + Math.random() * 0.5,
+            wobble: 0.65 + Math.random() * 0.9,
+            turnK: 1.7 + Math.random() * 1.5,
+            fleeR: 290 + Math.random() * 90,
+            bias: Math.random() < 0.5 ? -1 : 1,
+            dwell: 0.3 + Math.random() * 1.6,
             phase: Math.random() * TAU
         };
         s.tx = s.x;
@@ -386,8 +392,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     dx = cx - (o.x + o.w / 2);
                     dy = cy - (o.y + o.h / 2);
                     d = Math.sqrt(dx * dx + dy * dy) || 1;
-                    if (d < 340) {
-                        wgt = (340 - d) / 340;
+                    if (d < s.fleeR) {
+                        wgt = (s.fleeR - d) / s.fleeR;
                         rx += (dx / d) * wgt;
                         ry += (dy / d) * wgt;
                         if (wgt > threat) threat = wgt;
@@ -418,8 +424,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 }
                 if (threat > 0.04) {
                     var rm = Math.sqrt(rx * rx + ry * ry) || 1;
-                    s.tx = s.x + (rx / rm) * 460;
-                    s.ty = s.y + (ry / rm) * 460;
+                    // كل سمكة بتاخد زاوية هروبها هي، فمش بيهربوا كلهم في نفس الخط
+                    var esc = s.bias * (0.55 + 0.3 * Math.sin(s.phase * 0.6 + s.bias));
+                    var ux = (rx / rm) * Math.cos(esc) - (ry / rm) * Math.sin(esc);
+                    var uy = (rx / rm) * Math.sin(esc) + (ry / rm) * Math.cos(esc);
+                    s.tx = s.x + ux * 460;
+                    s.ty = s.y + uy * 460;
                     s.wait = 0;
                     s.alert = Math.max(s.alert, 0.5);
                 } else if (s.alert <= 0 && s.wait <= 0) {
@@ -445,8 +455,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             var gx = s.tx - s.x;
             var gy = s.ty - s.y;
             var gd = Math.sqrt(gx * gx + gy * gy);
-            var maxv = s.role === "hunter" ? (s.cool > 0 ? 165 : 235) : (s.role === "prey" ? (s.alert > 0 ? 300 : 95) : 62);
-            var k2 = 1 - Math.exp(-dt / (s.role === "prey" && s.alert > 0 ? 0.18 : 0.32));
+            var maxv = (s.role === "hunter" ? (s.cool > 0 ? 165 : 235) : (s.role === "prey" ? (s.alert > 0 ? 300 : 95) : 62)) * s.speedMul;
+            var k2 = 1 - Math.exp(-dt * s.turnK * (s.role === "prey" && s.alert > 0 ? 1.8 : 1));
 
             if (s.wait > 0) {
                 s.wait -= dt;
@@ -462,7 +472,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             clamp(s);
 
             var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
-            var freq = s.role === "hunter" ? 0.8 + Math.min(1.7, speed / 130) : 0.7 + Math.min(2.1, speed / 90);
+            var freq = (s.role === "hunter" ? 0.8 + Math.min(1.7, speed / 130) : 0.7 + Math.min(2.1, speed / 90)) * s.wobble;
             s.phase += dt * TAU * freq;
 
             if (Math.abs(s.vx) > 12) s.flip = s.vx < 0 ? 1 : -1;
