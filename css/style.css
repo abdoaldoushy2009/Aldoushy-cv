@@ -749,3 +749,237 @@ footer .phone-numbers{
     background-positon-x: 0px;
   }
 }
+
+
+/* ============================================================
+   Responsive layout, added Dec 16, 2026
+   Makes the page work from a 320px phone in portrait up to
+   wide desktop. Layout only; colours, fonts and content unchanged.
+   ============================================================ */
+
+/* The rotate-your-phone gate is retired: the page now reflows instead. */
+.message{
+    display: none !important;
+}
+
+html{
+    -webkit-text-size-adjust: 100%;
+}
+
+body{
+    overflow-x: hidden;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+/* header: hamburger button */
+.icon_menu{
+    color: var(--white_color);
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ---------- up to 1200px ---------- */
+@media (max-width:1200px){
+    .hero .div_Text h1{
+        font-size: clamp(40px, 5.6vw, 64px);
+    }
+    .hero .div_Text h2{
+        font-size: clamp(34px, 4.8vw, 56px);
+        line-height: 1;
+    }
+    .about .container{
+        gap: 40px;
+    }
+}
+
+/* ---------- up to 1000px: tablet and below ---------- */
+@media (max-width:1000px){
+    header{
+        height: 84px;
+    }
+    header nav .links{
+        width: min(400px, 100%);
+        overflow-y: auto;
+        z-index: 1001;
+    }
+    header nav .logo img{
+        width: 200px;
+    }
+    .hero{
+        height: auto;
+        min-height: 0;
+        padding: 130px 0 70px;
+    }
+    .hero .container{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+    .hero .div_Text{
+        width: 100%;
+    }
+    .hero .div_Text p{
+        width: 100%;
+        max-width: 640px;
+    }
+    .hero .div_img{
+        width: min(420px, 78%);
+        align-self: center;
+    }
+    .about .container{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 30px;
+    }
+    .about .div_text{
+        width: 100%;
+    }
+    .about .div_img{
+        width: min(320px, 70%);
+        align-self: center;
+    }
+    .projects .project_box,
+    .projects .project_box.project_box_2{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    .projects .project_box img{
+        width: 100%;
+    }
+    .projects .project_box .text{
+        margin-left: 0;
+        width: 100%;
+    }
+    .contact .container{
+        flex-direction: column;
+        gap: 50px;
+    }
+    .contact .soial_contact,
+    .contact form{
+        width: 100%;
+    }
+}
+
+/* ---------- up to 900px: cards go two per row ---------- */
+@media (max-width:900px){
+    .services .boxs{
+        gap: 20px;
+    }
+    .services .boxs .box{
+        width: calc(50% - 10px);
+        padding: 36px 18px;
+    }
+    .services .boxs .box i{
+        font-size: 54px;
+        margin-bottom: 20px;
+    }
+}
+
+/* ---------- up to 768px ---------- */
+@media (max-width:768px){
+    section{
+        padding: 60px 0;
+    }
+    .top_section{
+        margin-bottom: 50px;
+    }
+    .contact .top_section{
+        margin-bottom: 40px;
+    }
+    .hero .div_Text h4{
+        font-size: 24px;
+    }
+    .about .div_text h2{
+        font-size: 34px;
+    }
+    .about .div_text h4{
+        font-size: 24px;
+    }
+    .about .div_text ul li{
+        width: 50%;
+    }
+    .projects .project_box .text h3 a{
+        font-size: 30px;
+    }
+    .contact form .inpts_form input{
+        width: 100%;
+    }
+}
+
+/* ---------- up to 600px: phone ---------- */
+@media (max-width:600px){
+    .container{
+        width: 92%;
+    }
+    section{
+        padding: 50px 0;
+    }
+    .hero{
+        padding: 110px 0 50px;
+    }
+    .hero .div_Text h1{
+        font-size: clamp(30px, 9.5vw, 42px);
+    }
+    .hero .div_Text h2{
+        font-size: clamp(24px, 7.5vw, 32px);
+        line-height: 1.05;
+    }
+    .hero .div_Text p{
+        font-size: 16px;
+        margin: 22px 0;
+    }
+    .hero .btn{
+        font-size: 17px;
+        padding: 14px 32px;
+    }
+    .hero .div_img{
+        width: min(320px, 82%);
+    }
+    .about .container{
+        padding: 28px 20px;
+    }
+    .about .div_text ul{
+        margin: 20px 0 0;
+    }
+    .about .div_text ul li{
+        width: 100%;
+        margin-bottom: 18px;
+    }
+    .services .boxs .box{
+        width: 100%;
+    }
+    .projects .project_box .text p{
+        margin: 20px 0 30px;
+    }
+    .contact .soial_contact .links a{
+        font-size: 17px;
+    }
+    footer.footer{
+        padding: 20px 16px;
+    }
+}
+
+/* ---------- up to 380px: smallest phones ---------- */
+@media (max-width:380px){
+    header nav .logo img{
+        width: 130px;
+    }
+    .hero .div_Text h1{
+        font-size: 28px;
+    }
+    .hero .div_Text h2{
+        font-size: 22px;
+    }
+    .about .div_text h2{
+        font-size: 28px;
+    }
+    .projects .project_box .text h3 a{
+        font-size: 24px;
+    }
+}
