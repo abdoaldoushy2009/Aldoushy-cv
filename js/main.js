@@ -78,3 +78,13 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
 
 
 // تهيئة EmailJS
+
+// إغلاق قائمة الموبايل بعد اختيار رابط
+["education-nav", "Former-nav", "some-nav", "Contact_nav"].forEach(function (id) {
+    var link = document.getElementById(id);
+    if (link) {
+        link.addEventListener("click", function () {
+            if (nav_links) nav_links.classList.remove("active");
+        });
+    }
+});
