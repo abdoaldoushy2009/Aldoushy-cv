@@ -86,7 +86,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         ticking = false;
         var y = window.scrollY || window.pageYOffset || 0;
         var p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
-        var travel = Math.max(0, window.innerHeight - 150);
+        var travel = Math.max(0, window.innerHeight - 240);
         rig.style.transform = "translate3d(0," + (84 + p * travel).toFixed(1) + "px,0)";
         if (depth) {
             depth.textContent = (Math.round(p * MAX_DEPTH / 5) * 5) + " m";
