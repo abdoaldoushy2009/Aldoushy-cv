@@ -1671,6 +1671,184 @@ body.is-deep .swimmer{
     .rock.r4{ width: 110px; height: 60px; }
 }
 
+/* ============ الدفعة التالتة: قنديل، سرب، غرقان، ترعش، غطسة، أسامي، نور ============ */
+
+/* 1) قنديل بحر */
+.sea-jelly{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.jelly{
+    position: absolute;
+    width: 74px; height: 62px;
+    border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 50% 34%, rgba(210,240,255,0.30) 0 26%, rgba(160,220,255,0.16) 52%, rgba(140,200,255,0.04) 74%);
+    border: 1px solid rgba(200,240,255,0.35);
+    box-shadow: 0 0 24px rgba(150,225,255,0.28), inset 0 0 18px rgba(220,245,255,0.22);
+    filter: blur(0.4px);
+    animation: jellyPulse 6.5s ease-in-out infinite alternate, jellyDrift 26s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+.jelly::after{
+    content: "";
+    position: absolute;
+    left: 50%; top: 88%;
+    width: 30px; height: 46px;
+    margin-left: -15px;
+    background: linear-gradient(180deg, rgba(200,240,255,0.22), rgba(200,240,255,0));
+    clip-path: polygon(0 0, 18% 100%, 34% 24%, 50% 100%, 66% 24%, 82% 100%, 100% 0);
+    opacity: 0.7;
+}
+.jelly.j1{ left: 12%; top: 24%; }
+.jelly.j2{ left: 78%; top: 62%; width: 54px; height: 46px; animation-duration: 8s, 34s; opacity: 0.8; }
+@keyframes jellyPulse{
+    from{ transform: scale(0.94, 1.02); opacity: 0.55; }
+    to{ transform: scale(1.06, 0.94); opacity: 0.85; }
+}
+@keyframes jellyDrift{
+    0%{ translate: 0 0; }
+    50%{ translate: 18px -26px; }
+    100%{ translate: -10px 12px; }
+}
+
+/* 3) حاجات غرقانة بعيد */
+.sea-sunk{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.sunk{ position: absolute; opacity: 0.16; filter: blur(0.6px); }
+.sunk.anchor{
+    left: 8%; bottom: 12%;
+    width: 46px; height: 70px;
+    background:
+        linear-gradient(90deg, transparent 44%, rgba(180,205,220,0.9) 44% 56%, transparent 56%),
+        radial-gradient(circle at 50% 16%, transparent 0 10px, rgba(180,205,220,0.9) 10px 13px, transparent 13px),
+        radial-gradient(circle at 50% 96%, transparent 0 20px, rgba(180,205,220,0.9) 20px 23px, transparent 23px);
+    transform: rotate(-12deg);
+    animation: sunkBob 17s ease-in-out infinite alternate;
+}
+.sunk.wreck{
+    right: 6%; bottom: 8%;
+    width: 260px; height: 92px;
+    background: linear-gradient(180deg, rgba(150,180,200,0.75), rgba(90,120,145,0.35));
+    clip-path: polygon(0 70%, 8% 48%, 26% 34%, 48% 30%, 66% 36%, 78% 22%, 84% 40%, 96% 52%, 100% 78%, 74% 88%, 30% 92%);
+    transform: rotate(-4deg);
+}
+.sunk.bottle{
+    left: 58%; bottom: 22%;
+    width: 18px; height: 54px;
+    border-radius: 8px 8px 6px 6px;
+    background: linear-gradient(180deg, rgba(150,220,190,0.75), rgba(110,190,160,0.35));
+    transform: rotate(24deg);
+    animation: sunkBob 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes sunkBob{
+    from{ translate: 0 0; }
+    to{ translate: 6px -12px; }
+}
+
+/* 10) نور الغواص بدل السهم */
+.sea-torch{
+    position: fixed;
+    left: 0; top: 0;
+    width: 420px; height: 420px;
+    margin: -210px 0 0 -210px;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,235,255,0.16) 0 22%, rgba(160,220,255,0.07) 46%, rgba(120,200,255,0) 70%);
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+body.has-torch, body.has-torch a, body.has-torch button{ cursor: none; }
+
+/* 8) فقاعات من الصخور */
+.sea-rock-bub{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.rbub{
+    position: absolute;
+    width: var(--s, 5px); height: var(--s, 5px);
+    border-radius: 50%;
+    border: 1px solid rgba(210,245,255,0.8);
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), rgba(160,220,255,0.12));
+    animation: rbubRise var(--d, 4s) linear forwards;
+}
+@keyframes rbubRise{
+    from{ transform: translate3d(0,0,0); opacity: 0; }
+    15%{ opacity: 0.85; }
+    to{ transform: translate3d(var(--dx, 0px), -170px, 0); opacity: 0; }
+}
+
+/* 2) سرب فضي */
+.sea-bait{ position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+.bait{
+    position: absolute;
+    width: var(--s, 4px); height: calc(var(--s, 4px) * 0.62);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(240,250,255,0.95), rgba(170,205,225,0.55));
+    box-shadow: 0 0 6px rgba(200,235,255,0.55);
+    will-change: transform;
+}
+
+/* 6) اسم السمكة */
+.swimmer.is-hoverable{ pointer-events: auto; cursor: help; }
+.fish-tip{
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 7;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: rgba(6,22,38,0.88);
+    border: 1px solid rgba(150,220,255,0.35);
+    color: #d8f2ff;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    will-change: transform;
+}
+.fish-tip.is-on{ opacity: 1; }
+
+/* 4) ترعش الكلام زي تحت المية */
+.is-rippling{
+    animation: waterRipple var(--rd, 8s) ease-in-out infinite alternate;
+    animation-delay: var(--rdl, 0s);
+    will-change: transform;
+}
+@keyframes waterRipple{
+    0%{ transform: skewX(0deg) translateY(0); }
+    25%{ transform: skewX(0.28deg) translateY(-0.6px); }
+    50%{ transform: skewX(-0.22deg) translateY(0.5px); }
+    75%{ transform: skewX(0.18deg) translateY(-0.4px); }
+    100%{ transform: skewX(-0.26deg) translateY(0.3px); }
+}
+
+/* 5) غطسة أول ما تفتح */
+body.is-diving .main-content,
+body.is-diving .container,
+body.is-diving section{
+    animation: diveIn 2.4s cubic-bezier(0.2,0.7,0.25,1) both;
+}
+@keyframes diveIn{
+    from{ transform: translate3d(0, 46px, 0) scale(1.045); filter: brightness(0.55) blur(3px); }
+    55%{ filter: brightness(0.9) blur(0.6px); }
+    to{ transform: translate3d(0,0,0) scale(1); filter: brightness(1) blur(0); }
+}
+
+/* 9) عمق مختلف لكل طبقة */
+.sea-snow{ transform: translate3d(0, var(--par1, 0px), 0); }
+.sea-rays{ transform: translate3d(0, var(--par2, 0px), 0); }
+.sea-weed{ transform: translate3d(0, var(--par3, 0px), 0); }
+.sea-jelly{ transform: translate3d(0, var(--par2, 0px), 0); }
+.sea-sunk{ transform: translate3d(0, var(--par1, 0px), 0); }
+
+@media (max-width: 640px){
+    .sea-torch{ width: 260px; height: 260px; margin: -130px 0 0 -130px; }
+    .jelly{ width: 54px; height: 46px; }
+    .sunk.wreck{ width: 170px; height: 64px; }
+    .sunk.anchor{ width: 34px; height: 52px; }
+    body.has-torch, body.has-torch a, body.has-torch button{ cursor: auto; }
+}
+@media (prefers-reduced-motion: reduce){
+    .jelly, .sunk, .is-rippling, .bait, .rbub{ animation: none !important; }
+    body.is-diving .main-content, body.is-diving .container, body.is-diving section{ animation: none !important; }
+}
+
 </style>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -3057,6 +3235,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         osc.connect(og); og.connect(master);
         osc.start(); lfo.start();
 
+        window.__seaAudioCtx = ctx;
+        window.__seaAudioGain = master;
         return { ctx: ctx, master: master };
     }
 
@@ -3085,6 +3265,197 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         window.requestAnimationFrame(loop);
     }
     if (!reduce.matches) window.requestAnimationFrame(loop);
+})();
+
+</script>
+    <script>
+
+/* ============ الدفعة التالتة: قنديل، سرب، غرقان، ترعش الكلام، غطسة، ============
+   ============ أسامي السمك، صوت الحوت، فقاعات الصخور، عمق السكاشن، نور ============ */
+(function () {
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var phone = window.matchMedia("(max-width: 640px)");
+    var W = window.innerWidth, H = window.innerHeight;
+    var root = document.documentElement;
+
+    function el(tag, cls, parent, css) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (css) n.setAttribute("style", css);
+        if (parent) parent.appendChild(n);
+        return n;
+    }
+
+    // ---------- 1) قنديل بحر ----------
+    var jellies = el("div", "sea-jelly", document.body);
+    el("span", "jelly j1", jellies);
+    el("span", "jelly j2", jellies);
+
+    // ---------- 3) حاجات غرقانة بعيد ----------
+    var sunk = el("div", "sea-sunk", document.body);
+    el("span", "sunk anchor", sunk);
+    el("span", "sunk wreck", sunk);
+    el("span", "sunk bottle", sunk);
+
+    // ---------- 10) نور الغواص بدل السهم ----------
+    var torch = el("div", "sea-torch", document.body);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.body.classList.add("has-torch");
+    }
+    window.addEventListener("pointermove", function (e) {
+        torch.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+    }, { passive: true });
+
+    // ---------- 8) فقاعات من الصخور ----------
+    var rockBub = el("div", "sea-rock-bub", document.body);
+    var rocks = document.querySelectorAll(".rock");
+    function rockBubble() {
+        if (document.hidden || !rocks.length) return;
+        if (rockBub.childElementCount > 14) return;
+        var r = rocks[Math.floor(Math.random() * rocks.length)].getBoundingClientRect();
+        if (!r.width) return;
+        var b = el("span", "rbub", rockBub,
+            "left:" + (r.left + r.width * (0.25 + Math.random() * 0.5)).toFixed(0) + "px;" +
+            "top:" + (r.top + r.height * 0.2).toFixed(0) + "px;" +
+            "--s:" + (3 + Math.random() * 6).toFixed(1) + "px;" +
+            "--dx:" + (Math.random() * 30 - 15).toFixed(0) + "px;" +
+            "--d:" + (3.2 + Math.random() * 2.4).toFixed(1) + "s");
+        window.setTimeout(function () { b.remove(); }, 6000);
+    }
+    if (!reduce.matches) window.setInterval(rockBubble, 1100);
+
+    // ---------- 2) سرب فضي بيتفرقع ----------
+    var ball = el("div", "sea-bait", document.body);
+    var baitN = phone.matches ? 9 : 16;
+    var bait = [];
+    for (var i = 0; i < baitN; i++) {
+        var d = el("span", "bait", ball, "--s:" + (3 + Math.random() * 3).toFixed(1) + "px");
+        bait.push({ el: d, a: Math.random() * Math.PI * 2, r: 16 + Math.random() * 46, sp: 0.25 + Math.random() * 0.5, ox: 0, oy: 0 });
+    }
+    var ballX = W * 0.5, ballY = H * 0.42, ballVX = 26, ballVY = 9, scatter = 0;
+    var sharks = document.querySelectorAll('.swimmer[data-role="hunter"]');
+
+    // ---------- 6) أسامي السمك عند المرور ----------
+    var names = {
+        "swimmer--clown": "Clownfish · Amphiprion ocellaris",
+        "swimmer--tang": "Blue tang · Paracanthurus hepatus",
+        "swimmer--bluefish": "Blue tang · Paracanthurus hepatus"
+    };
+    var tip = el("div", "fish-tip", document.body);
+    var fishes = document.querySelectorAll('.swimmer[data-role="prey"]');
+    for (var f = 0; f < fishes.length; f++) {
+        (function (node) {
+            var label = null;
+            for (var k in names) if (node.classList.contains(k)) label = names[k];
+            if (!label) return;
+            node.classList.add("is-hoverable");
+            node.addEventListener("pointerenter", function (e) {
+                tip.textContent = label;
+                tip.classList.add("is-on");
+                var b = node.getBoundingClientRect();
+                tip.style.transform = "translate3d(" + (b.left + b.width / 2) + "px," + (b.top - 12) + "px,0) translate(-50%,-100%)";
+            });
+            node.addEventListener("pointerleave", function () { tip.classList.remove("is-on"); });
+        })(fishes[f]);
+    }
+
+    // ---------- 7) صوت الحوت ----------
+    var whaleEl = document.querySelector(".sea-whale");
+    if (whaleEl) {
+        whaleEl.addEventListener("animationiteration", function () {
+            if (window.__seaWhaleCall) window.__seaWhaleCall();
+        });
+    }
+
+    // ---------- 4) ترعش الكلام زي تحت المية ----------
+    if (!reduce.matches) {
+        var texts = document.querySelectorAll("h1, h2, h3, .section-title, .about-text p, .hero p");
+        for (var t = 0; t < texts.length && t < 40; t++) {
+            texts[t].classList.add("is-rippling");
+            texts[t].style.setProperty("--rd", (6 + Math.random() * 5).toFixed(1) + "s");
+            texts[t].style.setProperty("--rdl", (-Math.random() * 6).toFixed(1) + "s");
+        }
+    }
+
+    // ---------- 5) غطسة أول ما الصفحة تفتح ----------
+    if (!reduce.matches) {
+        document.body.classList.add("is-diving");
+        window.setTimeout(function () { document.body.classList.remove("is-diving"); }, 2600);
+    }
+
+    // ---------- 9) كل سكشن بعمق مختلف ----------
+    function parallax() {
+        var y = window.pageYOffset || 0;
+        root.style.setProperty("--par1", (y * -0.06).toFixed(1) + "px");
+        root.style.setProperty("--par2", (y * -0.13).toFixed(1) + "px");
+        root.style.setProperty("--par3", (y * -0.22).toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", parallax, { passive: true });
+    parallax();
+
+    // ---------- حلقة السرب ----------
+    var last = 0;
+    function baitLoop(now) {
+        var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+        last = now;
+        if (document.hidden) { window.requestAnimationFrame(baitLoop); return; }
+        W = window.innerWidth; H = window.innerHeight;
+
+        // القرش قرب؟ السرب يتفرقع
+        var near = false;
+        for (var s = 0; s < sharks.length; s++) {
+            var b = sharks[s].getBoundingClientRect();
+            if (!b.width) continue;
+            var dx = b.left + b.width / 2 - ballX, dy = b.top + b.height / 2 - ballY;
+            if (Math.hypot(dx, dy) < 220) {
+                near = true;
+                scatter = 1.1;
+                ballVX = (ballX - (b.left + b.width / 2)) > 0 ? 150 : -150;
+                ballVY = (Math.random() * 60 - 30);
+            }
+        }
+        if (scatter > 0) scatter -= dt;
+
+        ballX += ballVX * dt;
+        ballY += ballVY * dt + Math.sin(now / 1400) * 6 * dt;
+        if (ballX < 90) { ballX = 90; ballVX = Math.abs(ballVX); }
+        if (ballX > W - 90) { ballX = W - 90; ballVX = -Math.abs(ballVX); }
+        if (ballY < 120) { ballY = 120; ballVY = Math.abs(ballVY); }
+        if (ballY > H - 200) { ballY = H - 200; ballVY = -Math.abs(ballVY); }
+        if (Math.abs(ballVX) < 20) ballVX += (ballVX > 0 ? 1 : -1) * 8 * dt;
+
+        var spread = scatter > 0 ? 2.6 : 1;
+        for (var i = 0; i < bait.length; i++) {
+            var p = bait[i];
+            p.a += p.sp * dt * (scatter > 0 ? 3.4 : 1);
+            var rr = p.r * spread;
+            var x = ballX + Math.cos(p.a) * rr;
+            var y = ballY + Math.sin(p.a) * rr * 0.55;
+            p.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+        }
+        window.requestAnimationFrame(baitLoop);
+    }
+    if (!reduce.matches) window.requestAnimationFrame(baitLoop);
+
+    // صوت نداء الحوت (بيتنداه المشهد لما الحوت يعدّي)
+    window.__seaWhaleCall = function () {
+        var ctx = window.__seaAudioCtx;
+        if (!ctx || ctx.state !== "running") return;
+        var g = window.__seaAudioGain;
+        if (!g) return;
+        var osc = ctx.createOscillator();
+        var og = ctx.createGain();
+        osc.type = "sine";
+        var t0 = ctx.currentTime;
+        osc.frequency.setValueAtTime(190, t0);
+        osc.frequency.exponentialRampToValueAtTime(88, t0 + 1.5);
+        og.gain.setValueAtTime(0.0001, t0);
+        og.gain.exponentialRampToValueAtTime(0.10, t0 + 0.35);
+        og.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.7);
+        osc.connect(og); og.connect(g);
+        osc.start(t0); osc.stop(t0 + 1.8);
+    };
 })();
 
 </script>
