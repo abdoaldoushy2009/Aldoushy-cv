@@ -1257,3 +1257,23 @@ img{
 .form-note.is-error{
     color: #ff8f8f;
 }
+
+/* footer credit line */
+.footer__credit{
+    color: #fff;
+    margin: 0 0 8px 0;
+    font-size: 0.95rem;
+    font-weight: 300;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.footer__credit a{
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    transition: border-color 0.3s;
+}
+
+.footer__credit a:hover{
+    border-bottom-color: #fff;
+}
