@@ -1004,3 +1004,8 @@ img{
         scroll-margin-top: 92px;
     }
 }
+
+/* leave room for the wave divider so it never covers the contact form */
+.contact{
+    padding-bottom: 70px;
+}
