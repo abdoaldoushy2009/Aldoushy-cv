@@ -199,9 +199,31 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var H = window.innerHeight;
     var pointer = { x: -9999, y: -9999, on: false };
     var sprites = [];
+    var keepout = null;
     var last = 0;
     var raf = 0;
     var TAU = Math.PI * 2;
+
+    // منطقة الصورة الشخصية: المخلوقات بتلف حواليها ومش بتعدي فوقها
+    function updateKeepout() {
+        var p = document.querySelector(".person");
+        if (!p) { keepout = null; return; }
+        var b = p.getBoundingClientRect();
+        keepout = { x0: b.left - 26, y0: b.top - 26, x1: b.right + 26, y1: b.bottom + 26 };
+    }
+
+    function keepoutPush(cx, cy) {
+        if (!keepout) return null;
+        if (cx > keepout.x0 && cx < keepout.x1 && cy > keepout.y0 && cy < keepout.y1) {
+            var dl = cx - keepout.x0, dr = keepout.x1 - cx, dt = cy - keepout.y0, db = keepout.y1 - cy;
+            var m = Math.min(dl, dr, dt, db);
+            if (m === dl) return [-1, 0];
+            if (m === dr) return [1, 0];
+            if (m === dt) return [0, -1];
+            return [0, 1];
+        }
+        return null;
+    }
 
     function clamp(s) {
         s.x = Math.min(Math.max(s.x, -s.w * 0.2), Math.max(-s.w * 0.2, W - s.w * 0.8));
@@ -209,9 +231,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }
 
     function wander(s) {
-        var pad = 30;
-        s.tx = pad + Math.random() * Math.max(20, W - s.w - 2 * pad);
-        s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
+        var pad = 80;
+        for (var t = 0; t < 8; t++) {
+            s.tx = pad + Math.random() * Math.max(20, W - s.w - 2 * pad);
+            s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
+            if (!keepoutPush(s.tx + s.w / 2, s.ty + s.h / 2)) break;
+        }
         s.wait = 0.3 + Math.random() * 1.9;
     }
 
@@ -265,6 +290,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }
 
     function measure() {
+        updateKeepout();
         W = window.innerWidth;
         H = window.innerHeight;
         for (var i = 0; i < sprites.length; i++) {
@@ -367,6 +393,18 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         if (wgt > threat) threat = wgt;
                     }
                 }
+                for (j = 0; j < sprites.length; j++) {
+                    o = sprites[j];
+                    if (o === s || o.role !== "prey") continue;
+                    dx = cx - (o.x + o.w / 2);
+                    dy = cy - (o.y + o.h / 2);
+                    d = Math.sqrt(dx * dx + dy * dy) || 1;
+                    if (d < 150) {
+                        wgt = (150 - d) / 150 * 0.9;
+                        rx += (dx / d) * wgt;
+                        ry += (dy / d) * wgt;
+                    }
+                }
                 if (pointer.on) {
                     dx = cx - pointer.x;
                     dy = cy - pointer.y;
@@ -389,6 +427,14 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 }
             } else if (s.wait <= 0) {
                 wander(s);
+            }
+
+            var kp = keepoutPush(cx, cy);
+            if (kp) {
+                s.tx = s.x + kp[0] * 340;
+                s.ty = s.y + kp[1] * 340;
+                s.wait = 0;
+                s.alert = Math.max(s.alert, 0.2);
             }
 
             if (s.bite > 0) {
@@ -444,6 +490,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }, { passive: true });
 
     window.addEventListener("resize", measure);
+    window.addEventListener("scroll", updateKeepout, { passive: true });
 
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) { last = 0; schedule(); }
