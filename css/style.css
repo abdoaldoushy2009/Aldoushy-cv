@@ -630,12 +630,14 @@ header .links .logo,
   }
   
   .social-icon {
-    flex-direction: column; /* تغيير اتجاه الرموز الاجتماعية إلى عمودي */
-    align-items: center; /* محاذاة الرموز في المنتصف */
+    flex-direction: row; /* keep the icons in one row on phones too */
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
-  
+
   .social-icon__link {
-    margin: 5px 0; /* تقليل المسافة بين الرموز الاجتماعية */
+    margin: 0 4px;
   }
 }
 
@@ -692,6 +694,7 @@ footer .phone-numbers{
   margin: 15px 0 10px 0;
   font-size: 1rem;
   font-weight: 300;
+  text-align: center;
 }
 
 .wave {
@@ -700,7 +703,8 @@ footer .phone-numbers{
   left: 0;
   width: 100%;
   height: 100px;
-  background: url("https://i.ibb.co/wQZVxxk/wave.png");
+  background: url("../img/wave.svg");
+  background-repeat: repeat-x;
   background-size: 1000px 100px;
 }
 
@@ -737,7 +741,7 @@ footer .phone-numbers{
     background-position-x: 1000px;
   }
   100% {
-    background-positon-x: 0px;
+    background-position-x: 0px;
   }
 }
 
@@ -746,7 +750,7 @@ footer .phone-numbers{
     background-position-x: -1000px;
   }
   100% {
-    background-positon-x: 0px;
+    background-position-x: 0px;
   }
 }
 
