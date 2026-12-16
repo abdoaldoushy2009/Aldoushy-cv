@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=16">
+    <link rel="stylesheet" href="css/style.css?v=17">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -31,23 +31,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body>
 
     <!-- قرش مقصوص بخلفية شفافة: جسمه مقسوم نصين فالديل بيتحرك، وبيجري ورا الماوس -->
-    <div class="swimmer" id="shark-1" aria-hidden="true">
+    <div class="swimmer" id="shark-1" data-role="hunter" aria-hidden="true">
         <div class="shark-bite">
-            <div class="shark-flip">
-                <img class="shark-front" src="img/sea/shark-front.png" alt="" decoding="async">
-                <img class="shark-back" src="img/sea/shark-back.png" alt="" decoding="async">
+            <div class="shark-flip swim-flip">
+                <img class="shark-front swim-part" data-amp="-1.4" src="img/sea/shark-front.png" alt="" decoding="async">
+                <img class="shark-back swim-part" data-amp="7.5" data-grow="1" src="img/sea/shark-back.png" alt="" decoding="async">
             </div>
         </div>
     </div>
-    <div class="swimmer swimmer--small" id="shark-2" aria-hidden="true">
+    <div class="swimmer swimmer--small" id="shark-2" data-role="hunter" aria-hidden="true">
         <div class="shark-bite">
-            <div class="shark-flip">
-                <img class="shark-front" src="img/sea/shark-front.png" alt="" decoding="async">
-                <img class="shark-back" src="img/sea/shark-back.png" alt="" decoding="async">
+            <div class="shark-flip swim-flip">
+                <img class="shark-front swim-part" data-amp="-1.4" src="img/sea/shark-front.png" alt="" decoding="async">
+                <img class="shark-back swim-part" data-amp="7.5" data-grow="1" src="img/sea/shark-back.png" alt="" decoding="async">
             </div>
         </div>
     </div>
 
+    <div class="swimmer swimmer--clown" id="clown-1" data-role="prey" aria-hidden="true">
+        <div class="swim-box">
+            <div class="swim-flip">
+                <img class="clown-body swim-part" data-amp="2.2" data-phase="0.5" src="img/sea/clown-body.png" alt="" decoding="async">
+                <img class="clown-tail swim-part" data-amp="11" data-phase="0" src="img/sea/clown-tail.png" alt="" decoding="async">
+            </div>
+        </div>
+    </div>
+    <div class="swimmer swimmer--tang" id="tang-1" data-role="prey" aria-hidden="true">
+        <div class="swim-box">
+            <div class="swim-flip">
+                <img class="tang-body swim-part" data-amp="2.2" data-phase="0.5" src="img/sea/tang-body.png" alt="" decoding="async">
+                <img class="tang-tail swim-part" data-amp="11" data-phase="0" src="img/sea/tang-tail.png" alt="" decoding="async">
+            </div>
+        </div>
+    </div>
+    <div class="swimmer swimmer--bluefish" id="bluefish-1" data-role="prey" aria-hidden="true">
+        <div class="swim-box">
+            <div class="swim-flip">
+                <img class="bluefish-body swim-part" data-amp="2.2" data-phase="0.5" src="img/sea/bluefish-body.png" alt="" decoding="async">
+                <img class="bluefish-tail swim-part" data-amp="12" data-phase="0" src="img/sea/bluefish-tail.png" alt="" decoding="async">
+            </div>
+        </div>
+    </div>
+    <div class="swimmer swimmer--turtle" id="turtle-1" data-role="wander" aria-hidden="true">
+        <div class="swim-box">
+            <div class="swim-flip">
+                <img class="turtle-body swim-part" data-amp="1.2" data-phase="0.5" src="img/sea/turtle-body.png" alt="" decoding="async">
+                <img class="turtle-head swim-part" data-amp="3" data-phase="0.25" src="img/sea/turtle-head.png" alt="" decoding="async">
+                <img class="turtle-fl swim-part" data-amp="14" data-phase="0" src="img/sea/turtle-fl.png" alt="" decoding="async">
+                <img class="turtle-fr swim-part" data-amp="-14" data-phase="0" src="img/sea/turtle-fr.png" alt="" decoding="async">
+                <img class="turtle-rl swim-part" data-amp="6" data-phase="0.5" src="img/sea/turtle-rl.png" alt="" decoding="async">
+                <img class="turtle-rr swim-part" data-amp="-6" data-phase="0.5" src="img/sea/turtle-rr.png" alt="" decoding="async">
+                <img class="turtle-tail swim-part" data-amp="7" data-phase="0.75" src="img/sea/turtle-tail.png" alt="" decoding="async">
+            </div>
+        </div>
+    </div>
     <!-- فقاعات كرتونية تصعد في الصفحة كلها -->
     <div class="bubbles" id="bubbles" aria-hidden="true">
         <span class="bubble" style="--x:5%;--y:72%;--s:26px;--d:32s;--delay:-2s;--sway:26px"></span>
@@ -436,7 +473,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=16"></script>
+    <script src="js/main.js?v=17"></script>
 
 
 
