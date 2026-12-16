@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -188,9 +188,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="sea-fauna fauna--squid">
             <svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
                 <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M40 6c9 0 15 13 15 28 0 12-6 20-15 20s-15-8-15-20C25 19 31 6 40 6z" fill="#00b7ff" fill-opacity="0.12"/>
-                    <path d="M25 20L15 10M55 20l10-10" stroke-width="1.8"/>
-                    <path d="M32 57c-3 12-7 20-11 27M40 57c0 14-1 24-2 31M48 57c3 12 7 20 11 27M36 57c-1 14-3 24-5 31M44 57c1 14 3 24 5 31" stroke-width="1.4" opacity="0.75"/>
+                    <path d="M40 6c8 0 14 12 14 26 0 10-6 17-14 17s-14-7-14-17C26 18 32 6 40 6z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M27 16l-9-9 9 4zM53 16l9-9-9 4z" stroke-width="1.8"/>
+                    <circle cx="34" cy="30" r="1.6" fill="#00b7ff" stroke="none"/>
+                    <circle cx="46" cy="30" r="1.6" fill="#00b7ff" stroke="none"/>
+                    <path d="M33 49c-3 12-7 20-11 26M38 49c-1 13-2 23-3 31M46 49c1 13 2 23 3 31M51 49c3 12 7 20 11 26" stroke-width="1.4" opacity="0.8"/>
                 </g>
             </svg>
         </div>
@@ -399,8 +401,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div class="soial_contact">
                 <h2>Follow Me</h2>
                 <div class="links">
-                    <a href="mailto:Example@mail.com"><i class="fa-solid fa-envelope"></i>abdoaldoushy@gmail.com</a>
-                    <a href="tel:+20123456789"><i class="fa-solid fa-phone"></i> 0147300787</a>
+                    <a href="mailto:aldoushy@gmail.com"><i class="fa-solid fa-envelope"></i>aldoushy@gmail.com</a>
+                    <a href="tel:0147300787"><i class="fa-solid fa-phone"></i> 0147300787</a>
                     <a id="openFacebookProfile" href="" target="_blank"><i class="fa-brands fa-facebook-f"></i>
                         FaceBook</a>
                     <a id="openinstagramProfile" href=""><i class="fa-brands fa-instagram" target="_blank"></i>
@@ -408,16 +410,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </div>
             </div>
 
-            <form id="contact-form" action="https://formsubmit.co/9ffff2450a5ad616c8313be0273a1d23 " method="POST">
+            <form id="contact-form" action="mailto:aldoushy@gmail.com" method="post" enctype="text/plain">
                 <div class="inpts_form">
                     <input type="text" id="name" name="name" placeholder="Full Name" required>
                     <input type="email" id="email" name="email" placeholder="Email" required>
-                    <input type="text" name="mobile_number" placeholder="Mobile Number" required>
-                    <input type="text" name="subject" placeholder="Subject" required>
+                    <input type="text" name="mobile_number" placeholder="Mobile Number">
+                    <input type="text" name="subject" placeholder="Subject">
                     <textarea id="message" name="message" rows="10" placeholder="Your Message Here ..."
                         required></textarea>
+                    <input type="text" name="_honey" id="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
                 </div>
                 <button type="submit" class="btn">Send Message</button>
+                <p class="form-note" id="form-note" role="status">This form opens your own mail app with the message ready to send to aldoushy@gmail.com. Nothing is sent from this page.</p>
             </form>
 
 
@@ -457,12 +461,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </li>
         </ul>
         <p>&copy;2026 Abdalrahman Aldoushy | All Rights Reserved</p>
+        <p class="footer__credit">Designed and built by <a href="https://abdoaldoushy2009.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Abdalrahman Aldoushy</a></p>
     </footer>
 
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=4"></script>
+    <script src="js/main.js?v=5"></script>
 
 
 
