@@ -190,7 +190,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     });
 })();
 
-// محرك السباحة: القرش بيصطاد السمك والماوس، والسمك بيهرب من القرش ومن الماوس، والسلحفاة بتسبح لوحدها
+// محرك السباحة: كل كائن بيمشي لقدام في اتجاه واحد بس، بيخرج من الشاشة وبيرجع من الناحية التانية.
+// مفيش رجوع لورا ولا لف مفاجئ، ومفيش كائنين بيركبوا على بعض، ومحدش بيدخل في الهيدر.
 (function () {
     var nodes = document.querySelectorAll(".swimmer");
     if (!nodes.length) return;
@@ -199,86 +200,36 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var H = window.innerHeight;
     var pointer = { x: -9999, y: -9999, on: false, t: -99999 };
     var sprites = [];
-    var keepout = null;
+    var headerBox = null;
     var last = 0;
     var raf = 0;
     var TAU = Math.PI * 2;
 
-    // مناطق ممنوعة: الهيدر واللوجو، وعمود الكلام، وصورة الدكتور
-    var keepouts = [];
-    var headerBox = null;
-
-    function updateKeepouts() {
-        var list = [];
-        var els = document.querySelectorAll("header, .div_Text, .div_text, .div_img");
-        for (var i = 0; i < els.length; i++) {
-            var b = els[i].getBoundingClientRect();
-            if (b.width < 40 || b.height < 20) continue;
-            if (b.bottom < -40 || b.top > H + 40) continue;
-            list.push({ x0: b.left - 16, y0: b.top - 16, x1: b.right + 16, y1: b.bottom + 16 });
-        }
-        keepouts = list;
-        var hb = document.querySelector("header");
-        headerBox = hb ? hb.getBoundingClientRect() : null;
+    function updateHeader() {
+        var h = document.querySelector("header");
+        headerBox = h ? h.getBoundingClientRect() : null;
     }
 
-    function insideKeepout(cx, cy) {
-        for (var i = 0; i < keepouts.length; i++) {
-            var k = keepouts[i];
-            if (cx > k.x0 && cx < k.x1 && cy > k.y0 && cy < k.y1) return true;
-        }
-        return false;
+    function topLimit() {
+        return (headerBox ? headerBox.bottom : 0) + 8;
     }
 
-    // قوة دفع بعيد عن المناطق الممنوعة، ناعمة عشان مايتعلقوش على الحدود
-    function keepoutForce(s) {
-        var cx = s.x + s.w / 2;
-        var cy = s.y + s.h / 2;
-        var fx = 0, fy = 0;
-        for (var i = 0; i < keepouts.length; i++) {
-            var k = keepouts[i];
-            var x0 = k.x0 - s.w * 0.35, x1 = k.x1 + s.w * 0.35;
-            var y0 = k.y0 - s.h * 0.35, y1 = k.y1 + s.h * 0.35;
-            if (cx > x0 && cx < x1 && cy > y0 && cy < y1) {
-                var dl = cx - x0, dr = x1 - cx, dt = cy - y0, db = y1 - cy;
-                var m = Math.min(dl, dr, dt, db);
-                if (m === dl) fx -= 1;
-                else if (m === dr) fx += 1;
-                else if (m === dt) fy -= 1;
-                else fy += 1;
-            }
-        }
-        return [fx, fy];
-    }
-
-    function clamp(s) {
-        s.x = Math.min(Math.max(s.x, -s.w * 0.2), Math.max(-s.w * 0.2, W - s.w * 0.8));
-        var floorY = -s.h * 0.2;
-        if (headerBox) floorY = Math.max(floorY, headerBox.bottom + 4);
-        s.y = Math.min(Math.max(s.y, floorY), Math.max(floorY, H - s.h * 0.8));
-    }
-
-    function wander(s) {
-        var pad = 80;
-        for (var t = 0; t < 8; t++) {
-            s.tx = pad + Math.random() * Math.max(20, W - s.w - 2 * pad);
-            s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
-            if (!insideKeepout(s.tx + s.w / 2, s.ty + s.h / 2)) break;
-        }
-        s.wait = s.dwell + Math.random() * 1.6;
-    }
-
-    function draw(s) {
-        var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
-        var bob = Math.sin(s.phase) * (s.role === "hunter" ? 1.5 : 2.0);
-        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg)";
-        if (s.flipEl) s.flipEl.style.transform = "scaleX(" + s.flip + ")";
-        for (var i = 0; i < s.parts.length; i++) {
-            var p = s.parts[i];
-            var amp = p.amp;
-            if (p.grow) amp = amp * (1 + Math.min(0.6, speed / 260));
-            p.el.style.transform = "rotate(" + (Math.sin(s.phase + p.phase) * amp).toFixed(2) + "deg)";
-        }
+    function spawn(s, first) {
+        s.dir = Math.random() < 0.5 ? 1 : -1;
+        s.cruise = s.base * (0.8 + Math.random() * 0.5);
+        var top = topLimit();
+        var bottom = Math.max(top + 10, H - s.h - 12);
+        s.y = top + Math.random() * (bottom - top);
+        s.yTarget = s.y;
+        s.retarget = 1 + Math.random() * 2.5;
+        if (first) s.x = 40 + Math.random() * Math.max(40, W - s.w - 80);
+        else s.x = s.dir > 0 ? -s.w - 30 : W + 30;
+        s.flip = s.dir > 0 ? -1 : 1;
+        s.vx = s.dir * s.cruise;
+        s.vy = 0;
+        s.pitch = 0;
+        s.phase = Math.random() * TAU;
+        s.bite = 0;
     }
 
     for (var i = 0; i < nodes.length; i++) {
@@ -293,46 +244,55 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 grow: list[k].getAttribute("data-grow") === "1"
             });
         }
+        var role = el.getAttribute("data-role") || "wander";
         var s = {
             el: el,
-            role: el.getAttribute("data-role") || "wander",
+            role: role,
             flipEl: el.querySelector(".swim-flip"),
             biteEl: el.querySelector(".shark-bite"),
             parts: parts,
-            x: W * (0.16 + 0.19 * i),
-            y: H * (0.2 + 0.15 * i),
-            vx: 0, vy: 0, tx: 0, ty: 0,
-            w: el.offsetWidth || 250,
-            h: el.offsetHeight || 100,
-            wait: 0.3 * i,
-            alert: 0,
-            bite: 0,
-            cool: 0,
-            flip: 1,
-            pitch: 0,
-            speedMul: 0.8 + Math.random() * 0.5,
-            wobble: 0.65 + Math.random() * 0.9,
-            turnK: 1.7 + Math.random() * 1.5,
-            fleeR: 290 + Math.random() * 90,
-            bias: Math.random() < 0.5 ? -1 : 1,
-            dwell: 0.3 + Math.random() * 1.6,
-            phase: Math.random() * TAU
+            w: el.offsetWidth || 200,
+            h: el.offsetHeight || 80,
+            base: role === "hunter" ? 78 : (role === "prey" ? 46 : 30),
+            wobble: 0.7 + Math.random() * 0.9,
+            x: 0, y: 0, vx: 0, vy: 0,
+            dir: 1, cruise: 50, yTarget: 0, retarget: 1,
+            flip: 1, pitch: 0, phase: 0, bite: 0
         };
-        s.tx = s.x;
-        s.ty = s.y;
         sprites.push(s);
     }
 
     function measure() {
-        updateKeepouts();
+        updateHeader();
         W = window.innerWidth;
         H = window.innerHeight;
         for (var i = 0; i < sprites.length; i++) {
             var s = sprites[i];
-            s.w = s.el.offsetWidth || 250;
-            s.h = s.el.offsetHeight || 100;
-            clamp(s);
-            draw(s);
+            s.w = s.el.offsetWidth || 200;
+            s.h = s.el.offsetHeight || 80;
+            if (!s.started) { spawn(s, true); s.started = true; }
+            var top = topLimit();
+            var bottom = Math.max(top + 10, H - s.h - 12);
+            if (s.y < top) s.y = top;
+            if (s.y > bottom) s.y = bottom;
+        }
+        drawAll();
+    }
+
+    function drawAll() {
+        for (var i = 0; i < sprites.length; i++) draw(sprites[i]);
+    }
+
+    function draw(s) {
+        var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
+        var bob = Math.sin(s.phase) * (s.role === "hunter" ? 1.5 : 2.0);
+        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg)";
+        if (s.flipEl) s.flipEl.style.transform = "scaleX(" + s.flip + ")";
+        for (var i = 0; i < s.parts.length; i++) {
+            var p = s.parts[i];
+            var amp = p.amp;
+            if (p.grow) amp = amp * (1 + Math.min(0.6, speed / 120));
+            p.el.style.transform = "rotate(" + (Math.sin(s.phase + p.phase) * amp).toFixed(2) + "deg)";
         }
     }
 
@@ -342,135 +302,66 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         if (!last) last = now;
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        // الماوس بيخوّف بس وهو بيتحرك، ولما يسكن السمك بيرجع يسبح طبيعي
         var pointerLive = pointer.on && (now - pointer.t) < 1500;
+        var top = topLimit();
 
         for (var i = 0; i < sprites.length; i++) {
             var s = sprites[i];
             var cx = s.x + s.w / 2;
             var cy = s.y + s.h / 2;
-            var j, o, dx, dy, d, wgt;
-            var gd0 = Math.sqrt((s.tx - s.x) * (s.tx - s.x) + (s.ty - s.y) * (s.ty - s.y));
+            var boost = 1;
 
-            if (s.cool > 0) s.cool -= dt;
-            if (s.alert > 0) s.alert -= dt;
+            s.retarget -= dt;
+            if (s.retarget <= 0) {
+                s.retarget = 1.4 + Math.random() * 3;
+                var bottomT = Math.max(top + 10, H - s.h - 12);
+                s.yTarget = top + Math.random() * (bottomT - top);
+            }
 
-            if (s.role === "hunter") {
-                var target = null;
-                var best = 1e9;
-                for (j = 0; j < sprites.length; j++) {
-                    o = sprites[j];
-                    if (o.role !== "prey") continue;
-                    dx = (o.x + o.w / 2) - cx;
-                    dy = (o.y + o.h / 2) - cy;
-                    d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < best) { best = d; target = o; }
-                }
-                var rad = s.pitch * Math.PI / 180;
-                var nx = cx + (s.flip * -Math.cos(rad)) * (s.w / 2 - s.h * 0.18);
-                var ny = cy + (-Math.sin(rad)) * (s.w / 2 - s.h * 0.18);
-                var biteRange = Math.max(46, s.h * 0.85);
-
-                if (target && best < 1100 && s.cool <= 0) {
-                    var tx = target.x + target.w / 2;
-                    var ty = target.y + target.h / 2;
-                    s.tx = tx - s.w / 2;
-                    s.ty = ty - s.h / 2;
-                    s.wait = 0;
-                    var fdx = tx - nx, fdy = ty - ny;
-                    var fd = Math.sqrt(fdx * fdx + fdy * fdy) || 1;
-                    if (fd < biteRange) {
-                        if (s.biteEl) {
-                            s.biteEl.classList.add("is-biting");
-                            s.el.classList.add("is-biting");
-                        }
-                        s.bite = 0.42;
-                        s.cool = 1.2;
-                        s.vx = (-fdx / fd) * 210;
-                        s.vy = (-fdy / fd) * 210;
-                        s.tx = s.x - (fdx / fd) * 340;
-                        s.ty = s.y - (fdy / fd) * 340;
-                        s.wait = 0.5;
-                        target.alert = 1.1;
-                        target.vx = (fdx / fd) * 300;
-                        target.vy = (fdy / fd) * 300;
-                    }
-                } else if (pointerLive && s.cool <= 0) {
-                    var pdx = pointer.x - nx;
-                    var pdy = pointer.y - ny;
-                    var pd = Math.sqrt(pdx * pdx + pdy * pdy) || 1;
-                    s.tx = pointer.x - s.w / 2;
-                    s.ty = pointer.y - s.h / 2;
-                    s.wait = 0;
-                    if (pd < biteRange) {
-                        if (s.biteEl) s.el.classList.add("is-biting");
-                        s.bite = 0.42;
-                        s.cool = 1.1;
-                        s.vx = (-pdx / pd) * 240;
-                        s.vy = (-pdy / pd) * 240;
-                        s.tx = s.x - (pdx / pd) * 380;
-                        s.ty = s.y - (pdy / pd) * 380;
-                        s.wait = 0.45;
-                    }
-                } else if (s.cool <= 0 && s.wait <= 0 && gd0 < 26) {
-                    wander(s);
-                }
-            } else if (s.role === "prey") {
-                var rx = 0, ry = 0, threat = 0;
-                for (j = 0; j < sprites.length; j++) {
-                    o = sprites[j];
+            if (s.role === "prey") {
+                // بتسرع وتبعد بفريقها لفوق أو لتحت، بس عمرها ما بترجع لورا
+                var threatY = null;
+                for (var j = 0; j < sprites.length; j++) {
+                    var o = sprites[j];
                     if (o.role !== "hunter") continue;
-                    dx = cx - (o.x + o.w / 2);
-                    dy = cy - (o.y + o.h / 2);
-                    d = Math.sqrt(dx * dx + dy * dy) || 1;
-                    if (d < s.fleeR) {
-                        wgt = (s.fleeR - d) / s.fleeR;
-                        rx += (dx / d) * wgt;
-                        ry += (dy / d) * wgt;
-                        if (wgt > threat) threat = wgt;
-                    }
-                }
-                for (j = 0; j < sprites.length; j++) {
-                    o = sprites[j];
-                    if (o === s || o.role !== "prey") continue;
-                    dx = cx - (o.x + o.w / 2);
-                    dy = cy - (o.y + o.h / 2);
-                    d = Math.sqrt(dx * dx + dy * dy) || 1;
-                    if (d < 150) {
-                        wgt = (150 - d) / 150 * 0.9;
-                        rx += (dx / d) * wgt;
-                        ry += (dy / d) * wgt;
+                    var dx = (o.x + o.w / 2) - cx;
+                    var dy = (o.y + o.h / 2) - cy;
+                    if (Math.abs(dx) < 320 && Math.abs(dy) < 150) {
+                        threatY = o.y + o.h / 2;
+                        boost = 1.9;
                     }
                 }
                 if (pointerLive) {
-                    dx = cx - pointer.x;
-                    dy = cy - pointer.y;
-                    d = Math.sqrt(dx * dx + dy * dy) || 1;
-                    if (d < 230) {
-                        wgt = (230 - d) / 230;
-                        rx += (dx / d) * wgt * 1.4;
-                        ry += (dy / d) * wgt * 1.4;
-                        if (wgt > threat) threat = wgt;
+                    var px = pointer.x - cx, py = pointer.y - cy;
+                    if (Math.abs(px) < 240 && Math.abs(py) < 180) {
+                        boost = Math.max(boost, 1.8);
+                        threatY = pointer.y;
                     }
                 }
-                if (threat > 0.04) {
-                    var rm = Math.sqrt(rx * rx + ry * ry) || 1;
-                    // كل سمكة بتاخد زاوية هروبها هي، فمش بيهربوا كلهم في نفس الخط
-                    var esc = s.bias * (0.55 + 0.3 * Math.sin(s.phase * 0.6 + s.bias));
-                    var ux = (rx / rm) * Math.cos(esc) - (ry / rm) * Math.sin(esc);
-                    var uy = (rx / rm) * Math.sin(esc) + (ry / rm) * Math.cos(esc);
-                    var pad2 = 46;
-                    var ex = s.x + ux * 460 - uy * 90 * s.bias;
-                    var ey = s.y + uy * 460 + ux * 90 * s.bias;
-                    s.tx = Math.min(Math.max(ex, pad2), Math.max(pad2, W - s.w - pad2));
-                    s.ty = Math.min(Math.max(ey, pad2), Math.max(pad2, H - s.h - pad2));
-                    s.wait = 0;
-                    s.alert = Math.max(s.alert, 0.5);
-                } else if (s.alert <= 0 && s.wait <= 0 && gd0 < 26) {
-                    wander(s);
+                if (threatY !== null) {
+                    var away = cy < threatY ? -1 : 1;
+                    s.yTarget = cy + away * 180;
+                    var b2 = Math.max(top + 10, H - s.h - 12);
+                    s.yTarget = Math.min(Math.max(s.yTarget, top), b2);
                 }
-            } else if (s.wait <= 0 && gd0 < 26) {
-                wander(s);
+            } else if (s.role === "hunter") {
+                // بيلحق أي سمكة قدامه في نفس اتجاهه، من غير ما يلف ويرجع
+                for (var q = 0; q < sprites.length; q++) {
+                    var f = sprites[q];
+                    if (f.role !== "prey") continue;
+                    var fdx = (f.x + f.w / 2) - cx;
+                    var fdy = (f.y + f.h / 2) - cy;
+                    if (fdx * s.dir > 0 && Math.abs(fdx) < 460 && Math.abs(fdy) < 130) {
+                        s.yTarget = f.y + f.h / 2 - s.h / 2;
+                        boost = 1.45;
+                        if (Math.abs(fdx) < s.w * 0.45 && Math.abs(fdy) < s.h * 0.5) {
+                            if (s.bite <= 0 && s.biteEl) {
+                                s.el.classList.add("is-biting");
+                                s.bite = 0.42;
+                            }
+                        }
+                    }
+                }
             }
 
             if (s.bite > 0) {
@@ -478,72 +369,53 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 if (s.bite <= 0) s.el.classList.remove("is-biting");
             }
 
-            if (s.tx < -s.w || s.tx > W || s.ty < -s.h || s.ty > H) wander(s);
-            var kf = keepoutForce(s);
-            if (kf[0] || kf[1]) {
-                s.vx += kf[0] * 520 * dt;
-                s.vy += kf[1] * 520 * dt;
-            }
-
-            var gx = s.tx - s.x;
-            var gy = s.ty - s.y;
-            var gd = Math.sqrt(gx * gx + gy * gy);
-            var maxv = (s.role === "hunter" ? (s.cool > 0 ? 165 : 235) : (s.role === "prey" ? (s.alert > 0 ? 300 : 95) : 62)) * s.speedMul;
-            var k2 = 1 - Math.exp(-dt * s.turnK * (s.role === "prey" && s.alert > 0 ? 1.8 : 1));
-
-            if (s.wait > 0) {
-                s.wait -= dt;
-                s.vx += (0 - s.vx) * Math.min(1, dt * 3);
-                s.vy += (0 - s.vy) * Math.min(1, dt * 3);
-            } else if (gd > 4) {
-                s.vx += ((gx / gd) * maxv - s.vx) * k2;
-                s.vy += ((gy / gd) * maxv - s.vy) * k2;
-            }
+            var wantVx = s.dir * s.cruise * boost;
+            s.vx += (wantVx - s.vx) * (1 - Math.exp(-dt * 2.4));
+            var wantVy = (s.yTarget - s.y) * 1.5;
+            wantVy = Math.max(-64, Math.min(64, wantVy));
+            s.vy += (wantVy - s.vy) * (1 - Math.exp(-dt * 2.2));
 
             s.x += s.vx * dt;
             s.y += s.vy * dt;
-            clamp(s);
-            var moved = Math.abs(s.x - (s.px || 0)) + Math.abs(s.y - (s.py || 0));
-            s.px = s.x; s.py = s.y;
-            if (moved < 0.8 && gd0 > 26) s.stillT = (s.stillT || 0) + dt; else s.stillT = 0;
-            if (s.stillT > 1.5) { wander(s); s.stillT = 0; }
+
+            var bottomL = Math.max(top + 10, H - s.h - 12);
+            if (s.y < top) { s.y = top; if (s.vy < 0) s.vy = 0; }
+            if (s.y > bottomL) { s.y = bottomL; if (s.vy > 0) s.vy = 0; }
+
+            // خرج من الشاشة؟ يرجع من الناحية التانية
+            if (s.dir > 0 && s.x > W + 20) spawn(s, false);
+            else if (s.dir < 0 && s.x < -s.w - 20) spawn(s, false);
 
             var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
-            var freq = (s.role === "hunter" ? 0.8 + Math.min(1.7, speed / 130) : 0.7 + Math.min(2.1, speed / 90)) * s.wobble;
+            var freq = (s.role === "hunter" ? 0.9 + Math.min(1.6, speed / 90) : 0.8 + Math.min(2.0, speed / 60)) * s.wobble;
             s.phase += dt * TAU * freq;
 
-            if (Math.abs(s.vx) > 12) s.flip = s.vx < 0 ? 1 : -1;
-            var want = Math.atan2(s.vy, Math.max(45, Math.abs(s.vx))) * 180 / Math.PI;
-            want = Math.max(-22, Math.min(22, want)) * (s.flip === 1 ? -1 : 1);
-            s.pitch += (want - s.pitch) * Math.min(1, dt * 2.6);
+            var want = Math.atan2(s.vy, Math.max(60, Math.abs(s.vx))) * 180 / Math.PI;
+            want = Math.max(-16, Math.min(16, want)) * (s.flip === 1 ? -1 : 1);
+            s.pitch += (want - s.pitch) * Math.min(1, dt * 2.4);
         }
 
-        // مفيش كائنين بيركبوا على بعض أو بيعدّوا من خلال بعض
-        var gap = 20;
-        for (var pass = 0; pass < 2; pass++) {
+        // ما فيش كائنين بيركبوا على بعض: بنفصلهم رأسياً
+        for (var pass = 0; pass < 3; pass++) {
             for (var a = 0; a < sprites.length; a++) {
-                for (var b2 = a + 1; b2 < sprites.length; b2++) {
-                    var A = sprites[a], B = sprites[b2];
-                    var dxc = (A.x + A.w / 2) - (B.x + B.w / 2);
-                    var dyc = (A.y + A.h / 2) - (B.y + B.h / 2);
-                    var ox = (A.w + B.w) / 2 + gap - Math.abs(dxc);
-                    var oy = (A.h + B.h) / 2 + gap - Math.abs(dyc);
+                for (var b = a + 1; b < sprites.length; b++) {
+                    var A = sprites[a], B = sprites[b];
+                    var ox = (A.w + B.w) / 2 + 16 - Math.abs((A.x + A.w / 2) - (B.x + B.w / 2));
+                    var oy = (A.h + B.h) / 2 + 16 - Math.abs((A.y + A.h / 2) - (B.y + B.h / 2));
                     if (ox > 0 && oy > 0) {
-                        if (ox < oy) {
-                            var sh = (dxc < 0 ? -1 : 1) * ox * 0.35;
-                            A.x += sh; B.x -= sh;
-                        } else {
-                            var sv = (dyc < 0 ? -1 : 1) * oy * 0.35;
-                            A.y += sv; B.y -= sv;
-                        }
+                        var sign = (A.y + A.h / 2) < (B.y + B.h / 2) ? -1 : 1;
+                        A.y += sign * oy * 0.34;
+                        B.y -= sign * oy * 0.34;
+                        var tl = topLimit();
+                        var bl = Math.max(tl + 10, H - 12);
+                        A.y = Math.min(Math.max(A.y, tl), bl - A.h);
+                        B.y = Math.min(Math.max(B.y, tl), bl - B.h);
                     }
                 }
             }
         }
-        for (var d2 = 0; d2 < sprites.length; d2++) {
-            clamp(sprites[d2]);
-            draw(sprites[d2]);
-        }
+
+        drawAll();
         schedule();
     }
 
@@ -563,7 +435,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }, { passive: true });
 
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", updateKeepouts, { passive: true });
+    window.addEventListener("scroll", updateHeader, { passive: true });
 
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) { last = 0; schedule(); }
