@@ -166,3 +166,70 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         window.location.href = href;
     });
 })();
+
+// فقاعات: تتوقف لما التاب يخفى، وانفجار صغير عند الوصول لكل سيكشن
+(function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    document.addEventListener("visibilitychange", function () {
+        document.body.classList.toggle("is-paused", document.hidden);
+    });
+
+    var sections = document.querySelectorAll("section[id]");
+    if (!sections.length || reduce.matches) return;
+
+    function spawn(layer, x, y, count) {
+        if (layer.childElementCount > 24) return;
+        for (var i = 0; i < count; i++) {
+            var b = document.createElement("span");
+            var size = 7 + Math.random() * 13;
+            b.className = "burst-bubble";
+            b.style.setProperty("--s", size.toFixed(1) + "px");
+            b.style.setProperty("--dx", ((Math.random() * 2 - 1) * 42).toFixed(1) + "px");
+            b.style.setProperty("--d", (2.4 + Math.random() * 1.3).toFixed(2) + "s");
+            b.style.left = (x + (Math.random() * 2 - 1) * 26).toFixed(1) + "px";
+            b.style.top = (y + (Math.random() * 2 - 1) * 20).toFixed(1) + "px";
+            b.style.animationDelay = (i * 60 + Math.random() * 80).toFixed(0) + "ms";
+            b.addEventListener("animationend", function () {
+                this.remove();
+            });
+            layer.appendChild(b);
+        }
+    }
+
+    function burst(section) {
+        var layer = section.querySelector(".burst-layer");
+        if (!layer) return;
+        var fauna = section.querySelector(".sea-fauna");
+        var box = section.getBoundingClientRect();
+        var x, y;
+        if (fauna) {
+            var f = fauna.getBoundingClientRect();
+            x = f.left - box.left + f.width / 2;
+            y = f.top - box.top + f.height / 2;
+        } else {
+            x = box.width / 2;
+            y = 120;
+        }
+        spawn(layer, x, y, 7);
+    }
+
+    if (!("IntersectionObserver" in window)) return;
+    var inside = new WeakSet();
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.intersectionRatio > 0.3) {
+                if (!inside.has(entry.target)) {
+                    inside.add(entry.target);
+                    burst(entry.target);
+                }
+            } else if (entry.intersectionRatio === 0) {
+                inside.delete(entry.target);
+            }
+        });
+    }, { threshold: [0, 0.3] });
+
+    sections.forEach(function (s) {
+        observer.observe(s);
+    });
+})();
