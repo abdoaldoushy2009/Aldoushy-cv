@@ -1158,25 +1158,25 @@ img{
 
 .fauna--jelly{
     top: 16%;
-    right: -22px;
+    right: 8px;
     width: 92px;
 }
 
 .fauna--squid{
     bottom: 12%;
-    left: -26px;
+    left: 8px;
     width: 74px;
 }
 
 .fauna--lantern{
     top: 42%;
-    right: -18px;
+    right: 6px;
     width: 96px;
 }
 
 .fauna--angler{
     bottom: 14%;
-    left: -30px;
+    left: 6px;
     width: 110px;
 }
 
@@ -1209,19 +1209,19 @@ img{
         opacity: 0.13;
     }
     .fauna--jelly{
-        right: -18px;
+        right: 4px;
         width: 64px;
     }
     .fauna--squid{
-        left: -20px;
+        left: 4px;
         width: 54px;
     }
     .fauna--lantern{
-        right: -16px;
+        right: 3px;
         width: 66px;
     }
     .fauna--angler{
-        left: -22px;
+        left: 3px;
         width: 76px;
     }
 }
@@ -1238,4 +1238,22 @@ img{
     .sea-fauna{
         display: none;
     }
+}
+
+/* contact form: honest note, error state and a spam trap */
+.form-honey{
+    display: none;
+}
+
+.form-note{
+    max-width: 520px;
+    margin: 16px auto 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--p_color);
+    text-align: center;
+}
+
+.form-note.is-error{
+    color: #ff8f8f;
 }
