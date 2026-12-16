@@ -68,3 +68,47 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         });
     }
 });
+
+// مؤشر العمق: السلحفاة تنزل مع الصفحة ويظهر العمق بالأمتار
+(function () {
+    var rig = document.getElementById("sea-rig");
+    var depth = document.getElementById("sea-depth");
+    if (!rig) return;
+    var MAX_DEPTH = 480;
+    var maxScroll = 0;
+    var ticking = false;
+
+    function measure() {
+        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    }
+
+    function update() {
+        ticking = false;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        var travel = Math.max(0, window.innerHeight - 150);
+        rig.style.transform = "translate3d(0," + (84 + p * travel).toFixed(1) + "px,0)";
+        if (depth) {
+            depth.textContent = (Math.round(p * MAX_DEPTH / 5) * 5) + " m";
+        }
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () {
+        measure();
+        update();
+    });
+    window.addEventListener("load", function () {
+        measure();
+        update();
+    });
+    measure();
+    update();
+})();
