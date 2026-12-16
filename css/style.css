@@ -1033,6 +1033,8 @@ img{
     height: 100%;
     z-index: 60;
     pointer-events: none;
+    background: linear-gradient(180deg, rgba(9,42,72,0.28) 0%, rgba(6,28,50,0.42) 55%, rgba(4,18,34,0.55) 100%);
+    border-left: 1px solid rgba(0,183,255,0.10);
 }
 
 .sea__rig{
@@ -1045,16 +1047,27 @@ img{
     will-change: transform;
 }
 
-.sea__turtle{
+.sea__photo{
     display: block;
-    width: 40px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
     margin: 0 auto;
-    opacity: 0.85;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(0,183,255,0.55);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 3px rgba(4,26,46,0.5);
+    background: #07203a;
+}
+
+.sea__photo img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .sea__readout{
-    margin-top: 2px;
+    margin-top: 4px;
     line-height: 1.15;
 }
 
@@ -1063,7 +1076,7 @@ img{
     font-size: 7px;
     letter-spacing: 0.18em;
     color: #00b7ff;
-    opacity: 0.55;
+    opacity: 0.5;
 }
 
 .sea__depth{
@@ -1074,110 +1087,142 @@ img{
     font-variant-numeric: tabular-nums;
 }
 
-.sea__bubbles{
-    position: absolute;
-    top: -4px;
-    left: 0;
-    width: 100%;
-    height: 0;
-}
-
-.sea__bubbles span{
-    position: absolute;
-    bottom: 0;
-    right: 26px;
-    width: 5px;
-    height: 5px;
-    border: 1px solid #00b7ff;
-    border-radius: 50%;
-    opacity: 0;
-    animation: seaRise 9s linear infinite;
-}
-
-.sea__bubbles span:nth-child(2){
-    right: 38px;
-    width: 3px;
-    height: 3px;
-    animation-duration: 12s;
-    animation-delay: 1.8s;
-}
-
-.sea__bubbles span:nth-child(3){
-    right: 20px;
-    width: 4px;
-    height: 4px;
-    animation-duration: 10s;
-    animation-delay: 3.4s;
-}
-
-.sea__bubbles span:nth-child(4){
-    right: 44px;
-    width: 2px;
-    height: 2px;
-    animation-duration: 14s;
-    animation-delay: 5.1s;
-}
-
-.sea__bubbles span:nth-child(5){
-    right: 31px;
-    width: 4px;
-    height: 4px;
-    animation-duration: 11s;
-    animation-delay: 6.7s;
-}
-
-@keyframes seaRise{
-    0%{
-        transform: translate3d(0, 0, 0);
-        opacity: 0;
-    }
-    15%{
-        opacity: 0.55;
-    }
-    75%{
-        opacity: 0.3;
-    }
-    100%{
-        transform: translate3d(-6px, -120px, 0);
-        opacity: 0;
-    }
-}
-
-.sea-fauna{
-    position: absolute;
+/* فقاعات كرتونية في الصفحة كلها */
+.bubbles{
+    position: fixed;
+    inset: 0;
     z-index: 0;
-    opacity: 0.16;
+    overflow: hidden;
     pointer-events: none;
 }
 
-.sea-fauna svg{
+.bubble{
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: -70px;
+    width: var(--s, 20px);
+    height: var(--s, 20px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 16%, rgba(255,255,255,0.42) 24%, rgba(140,215,255,0.20) 54%, rgba(110,185,255,0.08) 100%);
+    border: 1.5px solid rgba(200,240,255,0.45);
+    box-shadow: inset -2px -3px 6px rgba(255,255,255,0.16), 0 0 10px rgba(0,183,255,0.08);
+    animation: bubbleRise var(--d, 30s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+@keyframes bubbleRise{
+    0%{
+        transform: translate3d(0, 0, 0) scale(0.9);
+        opacity: 0;
+    }
+    10%{
+        opacity: 0.85;
+    }
+    80%{
+        opacity: 0.6;
+    }
+    100%{
+        transform: translate3d(var(--sway, 20px), -108vh, 0) scale(1.06);
+        opacity: 0;
+    }
+}
+
+/* انفجار فقاعات عند الوصول لسيكشن جديد */
+.burst-layer{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.burst-bubble{
+    position: absolute;
+    width: var(--s, 12px);
+    height: var(--s, 12px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 16%, rgba(255,255,255,0.42) 24%, rgba(140,215,255,0.20) 54%, rgba(110,185,255,0.08) 100%);
+    border: 1.5px solid rgba(200,240,255,0.45);
+    box-shadow: inset -2px -3px 5px rgba(255,255,255,0.16);
+    animation: burstUp var(--d, 3s) ease-out forwards;
+}
+
+@keyframes burstUp{
+    0%{
+        transform: translate3d(0, 0, 0) scale(0.55);
+        opacity: 0;
+    }
+    18%{
+        opacity: 0.9;
+    }
+    100%{
+        transform: translate3d(var(--dx, 0), -150px, 0) scale(1.05);
+        opacity: 0;
+    }
+}
+
+.is-paused .bubble,
+.is-paused .burst-bubble{
+    animation-play-state: paused;
+}
+
+/* صور الكائنات: دوائر صغيرة عند حدود السيكشن */
+.sea-fauna{
+    position: absolute;
+    z-index: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(0,183,255,0.30);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.sea-fauna img{
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sea-fauna::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(4,24,44,0.04) 0%, rgba(4,24,44,0.30) 100%);
+    pointer-events: none;
 }
 
 .fauna--jelly{
     top: 16%;
     right: 8px;
-    width: 92px;
+    width: 64px;
+    height: 64px;
 }
 
 .fauna--squid{
     bottom: 12%;
     left: 8px;
-    width: 74px;
+    width: 58px;
+    height: 58px;
 }
 
 .fauna--lantern{
     top: 42%;
     right: 6px;
-    width: 96px;
+    width: 56px;
+    height: 56px;
 }
 
 .fauna--angler{
     bottom: 14%;
     left: 6px;
-    width: 110px;
+    width: 66px;
+    height: 66px;
 }
 
 @media (max-width: 768px){
@@ -1188,9 +1233,11 @@ img{
     .sea__rig{
         width: 40px;
     }
-    .sea__turtle{
-        width: 28px;
-        height: 21px;
+    .sea__photo{
+        width: 30px;
+        height: 30px;
+        border-width: 1.5px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 0 0 2px rgba(4,26,46,0.5);
     }
     .sea__label{
         font-size: 6px;
@@ -1198,44 +1245,51 @@ img{
     .sea__depth{
         font-size: 9px;
     }
-    .sea__bubbles span{
-        right: 16px;
+    .bubble:nth-child(n+9){
+        display: none;
     }
-    .sea__bubbles span:nth-child(2){ right: 26px; }
-    .sea__bubbles span:nth-child(3){ right: 10px; }
-    .sea__bubbles span:nth-child(4){ right: 30px; }
-    .sea__bubbles span:nth-child(5){ right: 20px; }
     .sea-fauna{
-        opacity: 0.13;
+        opacity: 0.88;
     }
     .fauna--jelly{
         right: 4px;
-        width: 64px;
+        width: 46px;
+        height: 46px;
     }
     .fauna--squid{
         left: 4px;
-        width: 54px;
+        width: 42px;
+        height: 42px;
     }
     .fauna--lantern{
         right: 3px;
-        width: 66px;
+        width: 40px;
+        height: 40px;
     }
     .fauna--angler{
         left: 3px;
-        width: 76px;
+        width: 48px;
+        height: 48px;
     }
 }
 
 @media (prefers-reduced-motion: reduce){
-    .sea__bubbles span{
+    .bubble{
         animation: none;
-        opacity: 0;
+        bottom: auto;
+        top: var(--y, 50%);
+        opacity: 0.35;
+    }
+    .burst-bubble{
+        display: none;
     }
 }
 
 @media print{
     .sea,
-    .sea-fauna{
+    .sea-fauna,
+    .bubbles,
+    .burst-layer{
         display: none;
     }
 }
