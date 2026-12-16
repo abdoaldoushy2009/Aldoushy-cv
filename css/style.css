@@ -1030,8 +1030,8 @@ img{
     position: fixed;
     top: 0;
     left: 0;
-    width: 250px;
-    height: 99.7px;
+    width: 350px;
+    height: 139.5px;
     z-index: -1;
     pointer-events: none;
     opacity: 0.82;
@@ -1040,8 +1040,8 @@ img{
 }
 
 .swimmer--small{
-    width: 150px;
-    height: 59.8px;
+    width: 215px;
+    height: 85.7px;
     opacity: 0.72;
 }
 
@@ -1084,13 +1084,13 @@ img{
 
 @media (max-width: 768px){
     .swimmer{
-        width: 150px;
-        height: 59.8px;
+        width: 210px;
+        height: 83.7px;
         opacity: 0.76;
     }
     .swimmer--small{
-        width: 108px;
-        height: 43.1px;
+        width: 145px;
+        height: 57.8px;
         opacity: 0.68;
     }
 }
