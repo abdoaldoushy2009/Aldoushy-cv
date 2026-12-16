@@ -1754,7 +1754,9 @@ body.is-deep .swimmer{
     mix-blend-mode: screen;
     will-change: transform;
 }
-body.has-torch, body.has-torch a, body.has-torch button{ cursor: none; }
+/* المؤشر الأصلي يفضل باين دايماً، النور الغواص بيتضاف عليه */
+body.has-torch, body.has-torch a, body.has-torch button{ cursor: auto; }
+body.has-torch a, body.has-torch button{ cursor: pointer; }
 
 /* 8) فقاعات من الصخور */
 .sea-rock-bub{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
