@@ -2437,7 +2437,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             flip: 1, pitch: 0, phase: 0, bite: 0, hide: 0, hideCool: 0, hideLock: false, inCoral: false, giveUp: 0, pointerChase: false,
             burst: 120, accel: 260, turn: 1.4, dodge: 0, dodgeCool: 0,
             react: 0, cstart: 0, burstT: 0, commit: 0, coast: Math.random() * 1.15, escapeAng: 0,
-            look: 0, scrollBoost: 0, schoolOff: 0, hidReef: false, spec: spec, sp: SPEC[spec], homeX: 0, homeY: 0, deadT: 0, deadCool: 0, roll: 0, sharkDPrev: 1e9
+            look: 0, lookMode: false, scrollBoost: 0, schoolOff: 0, hidReef: false, spec: spec, sp: SPEC[spec], homeX: 0, homeY: 0, deadT: 0, deadCool: 0, roll: 0, sharkDPrev: 1e9
         };
         sprites.push(s);
     }
@@ -2526,6 +2526,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 var sv2 = window.__seaScrollV || 0;
                 s.scrollBoost = Math.min(1.25, sv2 / 55);
                 if (s.look > 0) s.look -= dt;
+                s.lookMode = s.look > 0;
+                if (s.lookMode) s.pointerChase = true;
             }
             if (s.role === "prey") {
                 // هروب حقيقي زي اللي في الأبحاث: زمن رد فعل قصير، بعدها C-start
@@ -2662,11 +2664,16 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 var pd = Math.sqrt(pdx * pdx + pdy * pdy);
                 s.pointerChase = pointerLive && pd < 420;
                 if (s.commit > 0) s.commit -= dt;
-                if (target && best < 640) {
+                if (s.lookMode) {
+                    s.chase = null;
+                    s.pointerChase = true;
+                    boost = 0.8;
+                } else if (target && best < 640) {
                     s.chase = target;
-                    boost = 1.3;
+                    boost = 1.3 * (1 + (s.scrollBoost || 0) * 0.6);
                 } else {
                     s.chase = null;
+                    boost = 1 + (s.scrollBoost || 0) * 0.5;
                 }
             }
 
@@ -2705,12 +2712,13 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 var curAng = Math.atan2(s.vy, s.vx);
                 var wantAng = Math.atan2((chY + s.h / 2) - cy, (chX + s.w / 2) - cx);
                 var diff = Math.atan2(Math.sin(wantAng - curAng), Math.cos(wantAng - curAng));
-                var maxTurn = (s.commit > 0 ? 0 : s.turn) * (s.look > 0 ? 1.6 : 1) * dt;
+                var maxTurn = (s.commit > 0 ? 0 : (s.lookMode ? 2.4 : s.turn)) * dt;
                 var ang = curAng + Math.max(-maxTurn, Math.min(maxTurn, diff));
                 if (s.dir > 0) ang = Math.max(-1.0, Math.min(1.0, ang));
                 else ang = Math.PI + Math.max(-1.0, Math.min(1.0, Math.atan2(Math.sin(ang - Math.PI), Math.cos(ang - Math.PI))));
                 var spd = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
-                spd = Math.min(s.burst, spd + s.accel * dt);
+                spd = Math.min(s.burst * (1 + (s.scrollBoost || 0) * 0.55), spd + s.accel * dt);
+                if (s.lookMode) spd = Math.min(spd, 34);
                 s.vx = Math.cos(ang) * spd;
                 s.vy = Math.sin(ang) * spd;
                 s.inCoral = false;
@@ -2817,7 +2825,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         }
 
         dbg.fish = sprites.map(function (q) {
-            return { id: q.el.id, spec: q.spec, homeR: q.sp ? q.sp.homeR : -1, homeX: Math.round(q.homeX), x: Math.round(q.x), dead: +(q.deadT || 0).toFixed(2) };
+            return { id: q.el.id, spec: q.spec, homeR: q.sp ? q.sp.homeR : -1, homeX: Math.round(q.homeX), x: Math.round(q.x), dead: +(q.deadT || 0).toFixed(2), look: +(q.look || 0).toFixed(2), sb: +(q.scrollBoost || 0).toFixed(2) };
         });
         drawAll();
         schedule();
