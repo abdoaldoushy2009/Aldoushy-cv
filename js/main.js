@@ -197,7 +197,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var W = window.innerWidth;
     var H = window.innerHeight;
-    var pointer = { x: -9999, y: -9999, on: false };
+    var pointer = { x: -9999, y: -9999, on: false, t: -99999 };
     var sprites = [];
     var keepout = null;
     var last = 0;
@@ -314,6 +314,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         if (!last) last = now;
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
+        // الماوس بيخوّف بس وهو بيتحرك، ولما يسكن السمك بيرجع يسبح طبيعي
+        var pointerLive = pointer.on && (now - pointer.t) < 1500;
 
         for (var i = 0; i < sprites.length; i++) {
             var s = sprites[i];
@@ -364,7 +366,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         target.vx = (fdx / fd) * 300;
                         target.vy = (fdy / fd) * 300;
                     }
-                } else if (pointer.on && s.cool <= 0) {
+                } else if (pointerLive && s.cool <= 0) {
                     var pdx = pointer.x - nx;
                     var pdy = pointer.y - ny;
                     var pd = Math.sqrt(pdx * pdx + pdy * pdy) || 1;
@@ -411,7 +413,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         ry += (dy / d) * wgt;
                     }
                 }
-                if (pointer.on) {
+                if (pointerLive) {
                     dx = cx - pointer.x;
                     dy = cy - pointer.y;
                     d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -489,6 +491,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.on = true;
+        pointer.t = performance.now();
     }, { passive: true });
 
     document.addEventListener("pointerleave", function () {
