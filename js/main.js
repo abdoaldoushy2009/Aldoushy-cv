@@ -190,7 +190,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     });
 })();
 
-// كائنات حقيقية بتسبح في الخلفية: سمكة بتلف وتهرب من الماوس، وقروش بتجري وراه وتعضّه
+// قرش مقصوص بخلفية شفافة وجسمه مقسوم نصين: النص الخلفي بيلف حوالين المفصل فالديل بيتحرك
 (function () {
     var nodes = document.querySelectorAll(".swimmer");
     if (!nodes.length) return;
@@ -201,36 +201,48 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var sprites = [];
     var last = 0;
     var raf = 0;
+    var TAU = Math.PI * 2;
 
     function clamp(s) {
-        s.x = Math.min(Math.max(s.x, 4), Math.max(4, W - s.size - 4));
-        s.y = Math.min(Math.max(s.y, 4), Math.max(4, H - s.size - 4));
+        s.x = Math.min(Math.max(s.x, -s.w * 0.2), Math.max(-s.w * 0.2, W - s.w * 0.8));
+        s.y = Math.min(Math.max(s.y, -s.h * 0.2), Math.max(-s.h * 0.2, H - s.h * 0.8));
     }
 
     function wander(s) {
         var pad = 30;
-        s.tx = pad + Math.random() * Math.max(20, W - 2 * pad);
-        s.ty = pad + Math.random() * Math.max(20, H - 2 * pad);
-        s.wait = 0.2 + Math.random() * 1.5;
+        s.tx = pad + Math.random() * Math.max(20, W - s.w - 2 * pad);
+        s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
+        s.wait = 0.2 + Math.random() * 1.6;
     }
 
     function draw(s) {
-        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + s.y.toFixed(1) + "px,0) rotate(" + s.angle.toFixed(1) + "deg)";
+        var bob = Math.sin(s.phase) * 1.5;
+        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg)";
+        s.flipEl.style.transform = "scaleX(" + s.flip + ")";
+        s.backEl.style.transform = "rotate(" + s.tail.toFixed(2) + "deg)";
+        s.frontEl.style.transform = "rotate(" + s.head.toFixed(2) + "deg)";
     }
 
     for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i];
         var s = {
             el: el,
-            shark: el.classList.contains("swimmer--shark"),
-            x: W * (0.18 + 0.22 * i),
-            y: H * (0.22 + 0.18 * i),
+            flipEl: el.querySelector(".shark-flip"),
+            frontEl: el.querySelector(".shark-front"),
+            backEl: el.querySelector(".shark-back"),
+            x: W * (0.18 + 0.2 * i),
+            y: H * (0.24 + 0.16 * i),
             vx: 0, vy: 0, tx: 0, ty: 0,
-            size: el.offsetWidth || 70,
-            wait: 0.2 * i,
+            w: el.offsetWidth || 250,
+            h: el.offsetHeight || 100,
+            wait: 0.25 * i,
             bite: 0,
             cool: 0,
-            angle: 0
+            flip: 1,
+            pitch: 0,
+            phase: Math.random() * TAU,
+            tail: 0,
+            head: 0
         };
         s.tx = s.x;
         s.ty = s.y;
@@ -242,7 +254,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         H = window.innerHeight;
         for (var i = 0; i < sprites.length; i++) {
             var s = sprites[i];
-            s.size = s.el.offsetWidth || 70;
+            s.w = s.el.offsetWidth || 250;
+            s.h = s.el.offsetHeight || 100;
             clamp(s);
             draw(s);
         }
@@ -257,38 +270,39 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
 
         for (var i = 0; i < sprites.length; i++) {
             var s = sprites[i];
-            var cx = s.x + s.size / 2;
-            var cy = s.y + s.size / 2;
-            var px = pointer.x - cx;
-            var py = pointer.y - cy;
-            var dist = Math.sqrt(px * px + py * py);
+            var cx = s.x + s.w / 2;
+            var cy = s.y + s.h / 2;
             var seen = pointer.x > -9000;
+            var rad = s.pitch * Math.PI / 180;
+            var dirx = s.flip * -Math.cos(rad);
+            var diry = -Math.sin(rad);
+            var noseReach = s.w / 2 - s.h * 0.18;
+            var nx = cx + dirx * noseReach;
+            var ny = cy + diry * noseReach;
+            var pdx = pointer.x - nx;
+            var pdy = pointer.y - ny;
+            var ndist = Math.sqrt(pdx * pdx + pdy * pdy);
+            var biteRange = Math.max(46, s.h * 0.85);
 
-            if (s.shark) {
-                if (s.cool > 0) s.cool -= dt;
-                if (seen && dist < 820 && s.cool <= 0) {
-                    s.tx = pointer.x - s.size / 2;
-                    s.ty = pointer.y - s.size / 2;
-                    s.wait = 0;
-                    if (dist < s.size * 0.8) {
-                        s.el.classList.add("is-biting");
-                        s.bite = 0.42;
-                        s.cool = 1.1;
-                        var d = dist || 1;
-                        s.vx = (-px / d) * 260;
-                        s.vy = (-py / d) * 260;
-                        s.tx = cx - (px / d) * 420;
-                        s.ty = cy - (py / d) * 420;
-                        s.wait = 0.45;
-                    }
-                } else if (s.cool <= 0 && (!seen || dist >= 820)) {
-                    if (s.wait <= 0) wander(s);
-                }
-            } else if (seen && dist < 200) {
-                var dd = dist || 1;
-                s.tx = s.x - (px / dd) * 280;
-                s.ty = s.y - (py / dd) * 280;
+            if (s.cool > 0) s.cool -= dt;
+
+            if (seen && ndist < 900 && s.cool <= 0) {
+                s.tx = pointer.x - s.w / 2;
+                s.ty = pointer.y - s.h / 2;
                 s.wait = 0;
+                if (ndist < biteRange) {
+                    s.el.classList.add("is-biting");
+                    s.bite = 0.42;
+                    s.cool = 1.1;
+                    var d = ndist || 1;
+                    s.vx = (-pdx / d) * 240;
+                    s.vy = (-pdy / d) * 240;
+                    s.tx = s.x - (pdx / d) * 380;
+                    s.ty = s.y - (pdy / d) * 380;
+                    s.wait = 0.45;
+                }
+            } else if (s.cool <= 0) {
+                if (s.wait <= 0) wander(s);
             }
 
             if (s.bite > 0) {
@@ -299,9 +313,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             var gx = s.tx - s.x;
             var gy = s.ty - s.y;
             var gd = Math.sqrt(gx * gx + gy * gy);
-            var maxv = s.shark ? (s.cool > 0 ? 150 : 215) : 52;
-            var tau = s.shark ? 0.3 : 1.0;
-            var k = 1 - Math.exp(-dt / tau);
+            var maxv = s.cool > 0 ? 165 : 235;
+            var k = 1 - Math.exp(-dt / 0.32);
 
             if (s.wait > 0) {
                 s.wait -= dt;
@@ -310,8 +323,6 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             } else if (gd > 4) {
                 s.vx += ((gx / gd) * maxv - s.vx) * k;
                 s.vy += ((gy / gd) * maxv - s.vy) * k;
-            } else if (!s.shark) {
-                wander(s);
             }
 
             s.x += s.vx * dt;
@@ -319,11 +330,19 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             clamp(s);
 
             var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
-            if (speed > 8) {
-                var want = Math.atan2(s.vy, s.vx) * 180 / Math.PI;
-                var diff = ((want - s.angle + 540) % 360) - 180;
-                s.angle += diff * Math.min(1, dt * 4);
-            }
+
+            // الديل: أسرع لما بيجري ورا الماوس، أهدى وهو بيلف
+            var freq = 0.8 + Math.min(1.7, speed / 130);
+            s.phase += dt * TAU * freq;
+            s.tail = Math.sin(s.phase) * (7.5 + Math.min(4.5, speed / 55));
+            s.head = -Math.sin(s.phase) * 1.4;
+
+            // الاتجاه: الصورة بتبص شمال، فبنعكسها لما يسبح يمين
+            if (Math.abs(s.vx) > 12) s.flip = s.vx < 0 ? 1 : -1;
+            var want = Math.atan2(s.vy, Math.max(45, Math.abs(s.vx))) * 180 / Math.PI;
+            want = Math.max(-22, Math.min(22, want)) * (s.flip === 1 ? -1 : 1);
+            s.pitch += (want - s.pitch) * Math.min(1, dt * 2.6);
+
             draw(s);
         }
         schedule();
