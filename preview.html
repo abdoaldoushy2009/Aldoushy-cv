@@ -2065,6 +2065,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         s.yHome = s.y;
         s.flip = s.dir > 0 ? -1 : 1;
         s.lastX = s.x;
+        s.homeX = s.x;
+        s.homeY = s.y;
         s.faceAcc = 0;
         s.faceRun = 0;
         s.faceRunSgn = 0;
@@ -2088,6 +2090,16 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             });
         }
         var role = el.getAttribute("data-role") || "wander";
+        // كل نوع بسلوكه: الشقائق (clownfish) بتفضل جنب بيتها، والقرش الازرق
+        // (Paracanthurus hepatus) بينطلق ويتمدد على جنبه لو القرش قرب.
+        var cls = el.className || "";
+        var spec = cls.indexOf("swimmer--clown") > -1 ? "clown"
+            : ((cls.indexOf("swimmer--tang") > -1 || cls.indexOf("swimmer--bluefish") > -1) ? "tang" : "other");
+        var SPEC = {
+            clown: { burstMul: 1.6, burstT: 0.18, turnRate: 26, homeR: 70, dead: false },
+            tang: { burstMul: 2.3, burstT: 0.50, turnRate: 34, homeR: 9999, dead: true },
+            other: { burstMul: 2.0, burstT: 0.28, turnRate: 30, homeR: 9999, dead: false }
+        };
         var s = {
             el: el,
             role: role,
@@ -2102,7 +2114,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             dir: 1, cruise: 50, yTarget: 0, retarget: 1,
             flip: 1, pitch: 0, phase: 0, bite: 0, hide: 0, hideCool: 0, hideLock: false, inCoral: false, giveUp: 0, pointerChase: false,
             burst: 120, accel: 260, turn: 1.4, dodge: 0, dodgeCool: 0,
-            react: 0, cstart: 0, burstT: 0, commit: 0, coast: Math.random() * 1.15, escapeAng: 0
+            react: 0, cstart: 0, burstT: 0, commit: 0, coast: Math.random() * 1.15, escapeAng: 0,
+            spec: spec, sp: SPEC[spec], homeX: 0, homeY: 0, deadT: 0, deadCool: 0, roll: 0, sharkDPrev: 1e9
         };
         sprites.push(s);
     }
@@ -2146,7 +2159,9 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         } else { s.faceRun = 0; s.faceRunSgn = 0; }
         var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
         var bob = Math.sin(s.phase) * (s.role === "hunter" ? 1.5 : 2.0);
-        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg) scale(" + (s.depth || 1).toFixed(3) + ")";
+        var rollWant = s.deadT > 0 ? 158 : 0;
+        s.roll += (rollWant - s.roll) * 0.18;
+        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + (s.pitch + s.roll).toFixed(2) + "deg) scale(" + (s.depth || 1).toFixed(3) + ")";
         var baseOp = 0.6 + ((s.depth || 1) - 0.88) * 0.9;
         s.el.style.opacity = (s.inCoral ? baseOp * 0.45 : baseOp).toFixed(2);
         if (s.flipEl) s.flipEl.style.transform = "scaleX(" + s.flip + ")";
@@ -2223,9 +2238,17 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     if (s.react <= 0) {
                         var sv = nearShark ? Math.atan2(nearShark.vy, nearShark.vx) : 0;
                         var side = (nearShark && cy < (nearShark.y + nearShark.h / 2)) ? -1 : 1;
-                        s.escapeAng = sv + side * (Math.PI / 3);
+                        if (s.sp.homeR < 9000) {
+                            // الشقائق مش بتجري في البحر المفتوح: بترجع لبيتها (شقائق النعمان)
+                            s.escapeAng = Math.atan2(s.homeY - cy, s.homeX - cx);
+                            if (Math.abs(Math.atan2(Math.sin(s.escapeAng - sv), Math.cos(s.escapeAng - sv))) < 0.6) {
+                                s.escapeAng += side * 0.9;
+                            }
+                        } else {
+                            s.escapeAng = sv + side * (Math.PI / 3);   // 60 درجة عن اتجاه القرش
+                        }
                         s.cstart = 0.06;
-                        s.burstT = 0.28;
+                        s.burstT = s.sp.burstT;
                         s.dir = Math.cos(s.escapeAng) > 0 ? 1 : -1;
                         if (dbg.escapes.length > 60) dbg.escapes.shift();
                         var dAng = Math.abs(Math.atan2(Math.sin(s.escapeAng - sv), Math.cos(s.escapeAng - sv))) * 180 / Math.PI;
@@ -2241,17 +2264,26 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     s.cstart -= dt;
                     var curA = Math.atan2(s.vy, s.vx);
                     var difA = Math.atan2(Math.sin(s.escapeAng - curA), Math.cos(s.escapeAng - curA));
-                    var maxT2 = 34 * dt;
+                    var maxT2 = s.sp.turnRate * dt;
                     var angN = curA + Math.max(-maxT2, Math.min(maxT2, difA));
                     var spN = Math.max(18, Math.sqrt(s.vx * s.vx + s.vy * s.vy) * 0.55);
                     s.vx = Math.cos(angN) * spN;
                     s.vy = Math.sin(angN) * spN;
                 } else if (s.burstT > 0) {
                     s.burstT -= dt;
-                    var bs = s.burst * 2.2;
+                    var bs = s.burst * s.sp.burstMul;
                     s.vx += (Math.cos(s.escapeAng) * bs - s.vx) * (1 - Math.exp(-dt * 16));
                     s.vy += (Math.sin(s.escapeAng) * bs - s.vy) * (1 - Math.exp(-dt * 16));
                 }
+                // القرش الازرق لما القرش يعدى جنبه: يتمدد على جنبه ويسكن
+                if (s.sp.dead && s.deadT <= 0 && s.deadCool <= 0 && s.burstT <= 0 && s.cstart <= 0 && s.react <= 0 && nearShark) {
+                    if (sharkNear < nearShark.w * 1.6 && sharkNear > s.sharkDPrev) {
+                        s.deadT = 0.7;
+                        s.deadCool = 3.2;
+                    }
+                }
+                if (s.deadCool > 0) s.deadCool -= dt;
+                s.sharkDPrev = nearShark ? sharkNear : 1e9;
                 if (pointerLive && s.react <= 0 && s.cstart <= 0) {
                     var px = pointer.x - cx, py = pointer.y - cy;
                     if (Math.abs(px) < 240 && Math.abs(py) < 180) {
@@ -2294,7 +2326,11 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             }
 
             var surge = 1 + 0.16 * Math.sin(s.phase * 0.5 + s.surge);
-            if (s.role === "prey" && (s.react > 0 || s.cstart > 0 || s.burstT > 0)) {
+            if (s.role === "prey" && s.deadT > 0) {
+                s.deadT -= dt;
+                s.vx *= (1 - dt * 3.2);
+                s.vy *= (1 - dt * 3.2);
+            } else if (s.role === "prey" && (s.react > 0 || s.cstart > 0 || s.burstT > 0)) {
                 // السرعة هنا متحسوبة جوه بلوك الهروب فوق، مش بنلمسها تاني
                 s.inCoral = false;
             } else if (s.hide > 0 && plantBox) {
@@ -2330,6 +2366,10 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 s.inCoral = false;
             } else {
                 var coastMul = 1;
+                if (s.role === "prey" && s.sp.homeR < 9000) {
+                    // سمكة ملازمة لبيتها: لو بعدت عن بيتها بترجع ناحيته
+                    if (Math.abs(s.x - s.homeX) > s.sp.homeR) s.dir = (s.homeX > s.x) ? 1 : -1;
+                }
                 if (s.role === "prey") {
                     s.coast = (s.coast || 0) + dt;
                     var ph = (s.coast % 1.15) / 1.15;
@@ -2378,25 +2418,6 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             s.pitch += (want - s.pitch) * Math.min(1, dt * 2.4);
         }
 
-        // شبكة أمان: القرش عمره ما يلمس سمكة
-        for (var a2 = 0; a2 < sprites.length; a2++) {
-            var H2 = sprites[a2];
-            if (H2.role !== "hunter") continue;
-            for (var b2 = 0; b2 < sprites.length; b2++) {
-                var P2 = sprites[b2];
-                if (P2.role !== "prey") continue;
-                var dx2 = (P2.x + P2.w / 2) - (H2.x + H2.w / 2);
-                var dy2 = (P2.y + P2.h / 2) - (H2.y + H2.h / 2);
-                var d2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-                var minD = 44 + (H2.w + P2.w) * 0.28;
-                if (d2 < minD && d2 > 0.01) {
-                    var push = (minD - d2);
-                    P2.x += (dx2 / d2) * push;
-                    P2.y += (dy2 / d2) * push;
-                }
-            }
-        }
-
         // ما فيش كائنين بيركبوا على بعض: بنفصلهم رأسياً
         for (var pass = 0; pass < 3; pass++) {
             for (var a = 0; a < sprites.length; a++) {
@@ -2417,6 +2438,31 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             }
         }
 
+        // شبكة أمان: القرش عمره ما يلمس سمكة
+        for (var a2 = 0; a2 < sprites.length; a2++) {
+            var H2 = sprites[a2];
+            if (H2.role !== "hunter") continue;
+            for (var b2 = 0; b2 < sprites.length; b2++) {
+                var P2 = sprites[b2];
+                if (P2.role !== "prey") continue;
+                var dx2 = (P2.x + P2.w / 2) - (H2.x + H2.w / 2);
+                var dy2 = (P2.y + P2.h / 2) - (H2.y + H2.h / 2);
+                var d2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+                var minD = 52 + (H2.w + P2.w) * 0.32;
+                if (d2 < minD && d2 > 0.01) {
+                    // القرش هو اللي بيتنحى في الاساس مش السمكة
+                    var push = (minD - d2);
+                    H2.x -= (dx2 / d2) * push * 0.72;
+                    H2.y -= (dy2 / d2) * push * 0.72;
+                    P2.x += (dx2 / d2) * push * 0.28;
+                    P2.y += (dy2 / d2) * push * 0.28;
+                }
+            }
+        }
+
+        dbg.fish = sprites.map(function (q) {
+            return { id: q.el.id, spec: q.spec, homeR: q.sp ? q.sp.homeR : -1, homeX: Math.round(q.homeX), x: Math.round(q.x), dead: +(q.deadT || 0).toFixed(2) };
+        });
         drawAll();
         schedule();
     }
