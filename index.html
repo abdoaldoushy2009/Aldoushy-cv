@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=15">
+    <link rel="stylesheet" href="css/style.css?v=16">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -30,15 +30,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <body>
 
-    <!-- كائنات حقيقية بتسبح في الخلفية: سمكة بتلف وتهرب، وقروش بتجري ورا الماوس -->
-    <div class="swimmer swimmer--fish" id="swimmer" aria-hidden="true">
-        <img src="img/sea/angler.jpg" alt="" decoding="async">
+    <!-- قرش مقصوص بخلفية شفافة: جسمه مقسوم نصين فالديل بيتحرك، وبيجري ورا الماوس -->
+    <div class="swimmer" id="shark-1" aria-hidden="true">
+        <div class="shark-bite">
+            <div class="shark-flip">
+                <img class="shark-front" src="img/sea/shark-front.png" alt="" decoding="async">
+                <img class="shark-back" src="img/sea/shark-back.png" alt="" decoding="async">
+            </div>
+        </div>
     </div>
-    <div class="swimmer swimmer--shark" id="shark-1" aria-hidden="true">
-        <img src="img/sea/shark.jpg" alt="" decoding="async">
-    </div>
-    <div class="swimmer swimmer--shark swimmer--small" id="shark-2" aria-hidden="true">
-        <img src="img/sea/shark.jpg" alt="" decoding="async">
+    <div class="swimmer swimmer--small" id="shark-2" aria-hidden="true">
+        <div class="shark-bite">
+            <div class="shark-flip">
+                <img class="shark-front" src="img/sea/shark-front.png" alt="" decoding="async">
+                <img class="shark-back" src="img/sea/shark-back.png" alt="" decoding="async">
+            </div>
+        </div>
     </div>
 
     <!-- فقاعات كرتونية تصعد في الصفحة كلها -->
@@ -127,9 +134,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <section class="about" id="education">
         <div class="burst-layer" aria-hidden="true"></div>
-        <div class="sea-fauna fauna--jelly">
-            <img src="img/sea/jelly.jpg" alt="" loading="lazy" decoding="async">
-        </div>
         <div class="container">
             <div class="div_text">
                 <h5>EDUCATION AND SKILLS</h5>
@@ -180,9 +184,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <section class="services" id="Former">
         <div class="burst-layer" aria-hidden="true"></div>
-        <div class="sea-fauna fauna--squid">
-            <img src="img/sea/squid.jpg" alt="" loading="lazy" decoding="async">
-        </div>
         <div class="container">
             <div class="top_section">
                 <h2>My <span>Former Appointments</span></h2>
@@ -241,9 +242,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <section class="projects" id="some">
         <div class="burst-layer" aria-hidden="true"></div>
-        <div class="sea-fauna fauna--lantern">
-            <img src="img/sea/angler.jpg" alt="" loading="lazy" decoding="async">
-        </div>
         <div class="container">
             <div class="top_section">
                 <h2>Explore my Popular <span>Some PUBLICATIONS</span></h2>
@@ -363,9 +361,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <section class="contact" id="contact">
         <div class="burst-layer" aria-hidden="true"></div>
-        <div class="sea-fauna fauna--angler">
-            <img src="img/sea/turtle.jpg" alt="" loading="lazy" decoding="async">
-        </div>
         <div class="top_section">
             <h2>Contact <span>Me</span></h2>
         </div>
@@ -441,7 +436,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=15"></script>
+    <script src="js/main.js?v=16"></script>
 
 
 
