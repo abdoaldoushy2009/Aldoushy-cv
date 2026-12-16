@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=11">
+    <link rel="stylesheet" href="css/style.css?v=12">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -30,28 +30,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <body>
 
-    <!-- مؤشر العمق: سلحفاة تنزل مع الصفحة وفقاعات تصعد -->
-    <aside class="sea" aria-hidden="true">
-        <div class="sea__rig" id="sea-rig">
-            <svg class="sea__turtle" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-                    <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <ellipse cx="27" cy="24" rx="16" ry="12" fill="#00b7ff" fill-opacity="0.14"/>
-                        <path d="M27 12v24M16.5 17.5c6.5 4 14.5 4 21 0M16.5 30.5c6.5-4 14.5-4 21 0" stroke-width="1.2" opacity="0.65"/>
-                        <circle cx="48" cy="24" r="6" fill="#00b7ff" fill-opacity="0.14"/>
-                        <circle cx="50" cy="22.5" r="1.1" fill="#00b7ff" stroke="none"/>
-                        <ellipse cx="18" cy="10" rx="6" ry="3" transform="rotate(-28 18 10)" fill="#00b7ff" fill-opacity="0.14"/>
-                        <ellipse cx="18" cy="38" rx="6" ry="3" transform="rotate(28 18 38)" fill="#00b7ff" fill-opacity="0.14"/>
-                        <ellipse cx="36" cy="11" rx="5" ry="2.6" transform="rotate(22 36 11)" fill="#00b7ff" fill-opacity="0.14"/>
-                        <ellipse cx="36" cy="37" rx="5" ry="2.6" transform="rotate(-22 36 37)" fill="#00b7ff" fill-opacity="0.14"/>
-                        <path d="M11 24H4"/>
-                    </g>
-                </svg>
-            <div class="sea__readout">
-                <span class="sea__label">DEPTH</span>
-                <span class="sea__depth" id="sea-depth">0 m</span>
-            </div>
-        </div>
-    </aside>
+    <!-- كائن بيعوم في الخلفية ويهرب لما الماوس يقرب منه -->
+    <div class="swimmer" id="swimmer" aria-hidden="true">
+        <svg viewBox="0 0 120 70" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#00b7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M94 35c-9-12-24-19-40-19-13 0-23 5-30 12 7 7 17 12 30 12 16 0 31-7 40-19z" fill="#00b7ff" fill-opacity="0.12"/>
+                <path class="swimmer__tail" d="M24 28c-7-5-13-9-18-13 4 7 4 13 0 20 5-4 11-8 18-13z" fill="#00b7ff" fill-opacity="0.12"/>
+                <path d="M58 15c5-6 11-9 18-8-5 3-8 6-9 11" stroke-width="1.6"/>
+                <circle cx="78" cy="31" r="2.4" fill="#00b7ff" stroke="none"/>
+            </g>
+        </svg>
+    </div>
 
     <!-- فقاعات كرتونية تصعد في الصفحة كلها -->
     <div class="bubbles" id="bubbles" aria-hidden="true">
@@ -481,7 +470,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=11"></script>
+    <script src="js/main.js?v=12"></script>
 
 
 
