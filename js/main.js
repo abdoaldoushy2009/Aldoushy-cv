@@ -204,25 +204,48 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var raf = 0;
     var TAU = Math.PI * 2;
 
-    // منطقة الصورة الشخصية: المخلوقات بتلف حواليها ومش بتعدي فوقها
-    function updateKeepout() {
-        var p = document.querySelector(".person");
-        if (!p) { keepout = null; return; }
-        var b = p.getBoundingClientRect();
-        keepout = { x0: b.left - 26, y0: b.top - 26, x1: b.right + 26, y1: b.bottom + 26 };
+    // مناطق ممنوعة: الهيدر واللوجو، وعمود الكلام، وصورة الدكتور
+    var keepouts = [];
+
+    function updateKeepouts() {
+        var list = [];
+        var els = document.querySelectorAll("header, .div_Text, .div_text, .div_img");
+        for (var i = 0; i < els.length; i++) {
+            var b = els[i].getBoundingClientRect();
+            if (b.width < 40 || b.height < 20) continue;
+            if (b.bottom < -40 || b.top > H + 40) continue;
+            list.push({ x0: b.left - 16, y0: b.top - 16, x1: b.right + 16, y1: b.bottom + 16 });
+        }
+        keepouts = list;
     }
 
-    function keepoutPush(cx, cy) {
-        if (!keepout) return null;
-        if (cx > keepout.x0 && cx < keepout.x1 && cy > keepout.y0 && cy < keepout.y1) {
-            var dl = cx - keepout.x0, dr = keepout.x1 - cx, dt = cy - keepout.y0, db = keepout.y1 - cy;
-            var m = Math.min(dl, dr, dt, db);
-            if (m === dl) return [-1, 0];
-            if (m === dr) return [1, 0];
-            if (m === dt) return [0, -1];
-            return [0, 1];
+    function insideKeepout(cx, cy) {
+        for (var i = 0; i < keepouts.length; i++) {
+            var k = keepouts[i];
+            if (cx > k.x0 && cx < k.x1 && cy > k.y0 && cy < k.y1) return true;
         }
-        return null;
+        return false;
+    }
+
+    // قوة دفع بعيد عن المناطق الممنوعة، ناعمة عشان مايتعلقوش على الحدود
+    function keepoutForce(s) {
+        var cx = s.x + s.w / 2;
+        var cy = s.y + s.h / 2;
+        var fx = 0, fy = 0;
+        for (var i = 0; i < keepouts.length; i++) {
+            var k = keepouts[i];
+            var x0 = k.x0 - s.w * 0.35, x1 = k.x1 + s.w * 0.35;
+            var y0 = k.y0 - s.h * 0.35, y1 = k.y1 + s.h * 0.35;
+            if (cx > x0 && cx < x1 && cy > y0 && cy < y1) {
+                var dl = cx - x0, dr = x1 - cx, dt = cy - y0, db = y1 - cy;
+                var m = Math.min(dl, dr, dt, db);
+                if (m === dl) fx -= 1;
+                else if (m === dr) fx += 1;
+                else if (m === dt) fy -= 1;
+                else fy += 1;
+            }
+        }
+        return [fx, fy];
     }
 
     function clamp(s) {
@@ -235,7 +258,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         for (var t = 0; t < 8; t++) {
             s.tx = pad + Math.random() * Math.max(20, W - s.w - 2 * pad);
             s.ty = pad + Math.random() * Math.max(20, H - s.h - 2 * pad);
-            if (!keepoutPush(s.tx + s.w / 2, s.ty + s.h / 2)) break;
+            if (!insideKeepout(s.tx + s.w / 2, s.ty + s.h / 2)) break;
         }
         s.wait = s.dwell + Math.random() * 1.6;
     }
@@ -296,7 +319,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }
 
     function measure() {
-        updateKeepout();
+        updateKeepouts();
         W = window.innerWidth;
         H = window.innerHeight;
         for (var i = 0; i < sprites.length; i++) {
@@ -451,6 +474,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             }
 
             if (s.tx < -s.w || s.tx > W || s.ty < -s.h || s.ty > H) wander(s);
+            var kf = keepoutForce(s);
+            if (kf[0] || kf[1]) {
+                s.vx += kf[0] * 300 * dt;
+                s.vy += kf[1] * 300 * dt;
+            }
+
             var gx = s.tx - s.x;
             var gy = s.ty - s.y;
             var gd = Math.sqrt(gx * gx + gy * gy);
@@ -482,8 +511,33 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             var want = Math.atan2(s.vy, Math.max(45, Math.abs(s.vx))) * 180 / Math.PI;
             want = Math.max(-22, Math.min(22, want)) * (s.flip === 1 ? -1 : 1);
             s.pitch += (want - s.pitch) * Math.min(1, dt * 2.6);
+        }
 
-            draw(s);
+        // مفيش كائنين بيركبوا على بعض أو بيعدّوا من خلال بعض
+        var gap = 20;
+        for (var pass = 0; pass < 2; pass++) {
+            for (var a = 0; a < sprites.length; a++) {
+                for (var b2 = a + 1; b2 < sprites.length; b2++) {
+                    var A = sprites[a], B = sprites[b2];
+                    var dxc = (A.x + A.w / 2) - (B.x + B.w / 2);
+                    var dyc = (A.y + A.h / 2) - (B.y + B.h / 2);
+                    var ox = (A.w + B.w) / 2 + gap - Math.abs(dxc);
+                    var oy = (A.h + B.h) / 2 + gap - Math.abs(dyc);
+                    if (ox > 0 && oy > 0) {
+                        if (ox < oy) {
+                            var sh = (dxc < 0 ? -1 : 1) * ox * 0.35;
+                            A.x += sh; B.x -= sh;
+                        } else {
+                            var sv = (dyc < 0 ? -1 : 1) * oy * 0.35;
+                            A.y += sv; B.y -= sv;
+                        }
+                    }
+                }
+            }
+        }
+        for (var d2 = 0; d2 < sprites.length; d2++) {
+            clamp(sprites[d2]);
+            draw(sprites[d2]);
         }
         schedule();
     }
@@ -504,7 +558,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }, { passive: true });
 
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", updateKeepout, { passive: true });
+    window.addEventListener("scroll", updateKeepouts, { passive: true });
 
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) { last = 0; schedule(); }
