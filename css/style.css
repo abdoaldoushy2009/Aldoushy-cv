@@ -1249,18 +1249,26 @@ img{
     border-bottom-color: #fff;
 }
 
-/* سمك و سلحفاة: أجزاء مقصوصة على مفاصل حقيقية، ومقاسات مدروسة مع بعض:
-   القرش 350، القرش التاني 215، السلحفاة 200، السمك 170، وكله بيتصغر على الموبايل */
-.swimmer--clown{ width:170px; height:102.7px; }
-.swimmer--tang{ width:170px; height:88.4px; }
-.swimmer--bluefish{ width:170px; height:97.7px; }
-.swimmer--turtle{ width:200px; height:261.1px; opacity:0.8; }
+/* المقاسات على نسبة حقيقية من طول كل كائن:
+   القرش الأبيض الكبير ~4.5 م (المرجع، 350px على الشاشة الكبيرة)
+   السلحفاة الخضراء ~1.2 م  = 27% من القرش
+   التانج الأزرق ~28 سم، التاني ~23 سم، الكلون فيش ~8 سم
+   النسبة الحقيقية للسمك كانت هتخليه 6-23px (نقطة)، فمكبّرة حوالي 3 مرات
+   مع الحفاظ على الترتيب، والكلون فيش ليه حد أدنى عشان يبان */
+.swimmer{ width: clamp(180px, 27vw, 350px); height: auto; aspect-ratio: 577 / 230; }
+.swimmer--small{ width: clamp(130px, 16vw, 215px); height: auto; aspect-ratio: 577 / 230; }
+.swimmer--turtle{ width: clamp(90px, 7.2vw, 94px); height: auto; aspect-ratio: 275 / 359; opacity: 0.8; }
+.swimmer--tang{ width: clamp(64px, 5.4vw, 70px); height: auto; aspect-ratio: 371 / 193; }
+.swimmer--bluefish{ width: clamp(52px, 4.3vw, 56px); height: auto; aspect-ratio: 430 / 247; }
+.swimmer--clown{ width: clamp(44px, 3.6vw, 46px); height: auto; aspect-ratio: 455 / 275; }
+
 .swim-box,
 .swim-flip{ display:block; position:relative; width:100%; height:100%; }
 .swimmer--clown .swim-part,
 .swimmer--tang .swim-part,
 .swimmer--bluefish .swim-part,
 .swimmer--turtle .swim-part{ position:absolute; top:0; left:0; width:100%; height:auto; display:block; }
+
 .clown-body,
 .clown-tail{ transform-origin:66% 50%; }
 .tang-body,
@@ -1275,9 +1283,12 @@ img{
 .turtle-rr{ transform-origin:70% 81%; }
 .turtle-tail{ transform-origin:51% 87%; }
 
-@media (max-width: 768px){
-    .swimmer--clown{ width:110px; height:66.5px; }
-    .swimmer--tang{ width:110px; height:57.2px; }
-    .swimmer--bluefish{ width:110px; height:63.2px; }
-    .swimmer--turtle{ width:125px; height:163.2px; }
+/* على الموبايل الضيق الأرقام بتفضل مقروءة، والنسبة بتتضغط شوية */
+@media (max-width: 420px){
+    .swimmer{ width: clamp(160px, 44vw, 200px); }
+    .swimmer--small{ width: clamp(118px, 32vw, 150px); }
+    .swimmer--turtle{ width: clamp(86px, 24vw, 96px); }
+    .swimmer--tang{ width: clamp(60px, 17vw, 66px); }
+    .swimmer--bluefish{ width: clamp(50px, 14vw, 56px); }
+    .swimmer--clown{ width: clamp(42px, 12vw, 46px); }
 }
