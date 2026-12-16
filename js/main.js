@@ -190,108 +190,142 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     });
 })();
 
-// كائن بيعوم في الخلفية: بيتحرك بهدوء في الصفحة ويهرب لما الماوس يقرب منه
+// كائنات حقيقية بتسبح في الخلفية: سمكة بتلف وتهرب من الماوس، وقروش بتجري وراه وتعضّه
 (function () {
-    var el = document.getElementById("swimmer");
-    if (!el) return;
+    var nodes = document.querySelectorAll(".swimmer");
+    if (!nodes.length) return;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var W = window.innerWidth;
     var H = window.innerHeight;
-    var x = W * 0.12;
-    var y = H * 0.22;
-    var tx = x;
-    var ty = y;
-    var facing = 1;
-    var SPEED = 26;
-    var boost = 0;
-    var wait = 0.6;
+    var pointer = { x: -9999, y: -9999 };
+    var sprites = [];
     var last = 0;
     var raf = 0;
-    var FLEE = 170;
-    var pointer = { x: -9999, y: -9999 };
 
-    function size() {
-        return window.innerWidth < 700 ? 46 : 72;
+    function clamp(s) {
+        s.x = Math.min(Math.max(s.x, 4), Math.max(4, W - s.size - 4));
+        s.y = Math.min(Math.max(s.y, 4), Math.max(4, H - s.size - 4));
     }
 
-    function clamp() {
-        var w = size();
-        var h = w * 0.58;
-        x = Math.min(Math.max(x, 4), Math.max(4, W - w - 4));
-        y = Math.min(Math.max(y, 4), Math.max(4, H - h - 4));
+    function wander(s) {
+        var pad = 30;
+        s.tx = pad + Math.random() * Math.max(20, W - 2 * pad);
+        s.ty = pad + Math.random() * Math.max(20, H - 2 * pad);
+        s.wait = 0.2 + Math.random() * 1.5;
     }
 
-    function draw() {
-        el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scaleX(" + facing + ")";
+    function draw(s) {
+        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + s.y.toFixed(1) + "px,0) rotate(" + s.angle.toFixed(1) + "deg)";
+    }
+
+    for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var s = {
+            el: el,
+            shark: el.classList.contains("swimmer--shark"),
+            x: W * (0.18 + 0.22 * i),
+            y: H * (0.22 + 0.18 * i),
+            vx: 0, vy: 0, tx: 0, ty: 0,
+            size: el.offsetWidth || 70,
+            wait: 0.2 * i,
+            bite: 0,
+            cool: 0,
+            angle: 0
+        };
+        s.tx = s.x;
+        s.ty = s.y;
+        sprites.push(s);
     }
 
     function measure() {
         W = window.innerWidth;
         H = window.innerHeight;
-        var w = size();
-        el.style.width = w + "px";
-        el.style.height = (w * 0.58).toFixed(1) + "px";
-        clamp();
-        draw();
-    }
-
-    function pickTarget() {
-        var pad = 24;
-        tx = pad + Math.random() * Math.max(20, W - 2 * pad);
-        ty = pad + Math.random() * Math.max(20, H - 2 * pad);
-        wait = 0.4 + Math.random() * 1.8;
-    }
-
-    function flee() {
-        var dx = x - pointer.x;
-        var dy = y - pointer.y;
-        var d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var reach = 240 + Math.random() * 140;
-        tx = x + (dx / d) * reach;
-        ty = y + (dy / d) * reach;
-        var w = size();
-        tx = Math.min(Math.max(tx, 6), Math.max(6, W - w - 6));
-        ty = Math.min(Math.max(ty, 6), Math.max(6, H - w * 0.58 - 6));
-        boost = 1.2;
+        for (var i = 0; i < sprites.length; i++) {
+            var s = sprites[i];
+            s.size = s.el.offsetWidth || 70;
+            clamp(s);
+            draw(s);
+        }
     }
 
     function step(now) {
         raf = 0;
-        if (document.hidden) {
-            last = 0;
-            return;
-        }
+        if (document.hidden) { last = 0; return; }
         if (!last) last = now;
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
 
-        var dx = pointer.x - x;
-        var dy = pointer.y - y;
-        if (Math.sqrt(dx * dx + dy * dy) < FLEE) {
-            flee();
-        }
-        if (boost > 0) boost = Math.max(0, boost - dt);
+        for (var i = 0; i < sprites.length; i++) {
+            var s = sprites[i];
+            var cx = s.x + s.size / 2;
+            var cy = s.y + s.size / 2;
+            var px = pointer.x - cx;
+            var py = pointer.y - cy;
+            var dist = Math.sqrt(px * px + py * py);
+            var seen = pointer.x > -9000;
 
-        if (wait > 0) {
-            wait -= dt;
-        } else {
-            var gx = tx - x;
-            var gy = ty - y;
-            var gd = Math.sqrt(gx * gx + gy * gy);
-            if (gd < 8) {
-                pickTarget();
-            } else {
-                var v = (boost > 0 ? 165 : SPEED) * dt;
-                var sx = (gx / gd) * v;
-                x += sx;
-                y += (gy / gd) * v;
-                if (Math.abs(sx) > 0.2) {
-                    facing = sx > 0 ? 1 : -1;
+            if (s.shark) {
+                if (s.cool > 0) s.cool -= dt;
+                if (seen && dist < 820 && s.cool <= 0) {
+                    s.tx = pointer.x - s.size / 2;
+                    s.ty = pointer.y - s.size / 2;
+                    s.wait = 0;
+                    if (dist < s.size * 0.8) {
+                        s.el.classList.add("is-biting");
+                        s.bite = 0.42;
+                        s.cool = 1.1;
+                        var d = dist || 1;
+                        s.vx = (-px / d) * 260;
+                        s.vy = (-py / d) * 260;
+                        s.tx = cx - (px / d) * 420;
+                        s.ty = cy - (py / d) * 420;
+                        s.wait = 0.45;
+                    }
+                } else if (s.cool <= 0 && (!seen || dist >= 820)) {
+                    if (s.wait <= 0) wander(s);
                 }
-                clamp();
+            } else if (seen && dist < 200) {
+                var dd = dist || 1;
+                s.tx = s.x - (px / dd) * 280;
+                s.ty = s.y - (py / dd) * 280;
+                s.wait = 0;
             }
+
+            if (s.bite > 0) {
+                s.bite -= dt;
+                if (s.bite <= 0) s.el.classList.remove("is-biting");
+            }
+
+            var gx = s.tx - s.x;
+            var gy = s.ty - s.y;
+            var gd = Math.sqrt(gx * gx + gy * gy);
+            var maxv = s.shark ? (s.cool > 0 ? 150 : 215) : 52;
+            var tau = s.shark ? 0.3 : 1.0;
+            var k = 1 - Math.exp(-dt / tau);
+
+            if (s.wait > 0) {
+                s.wait -= dt;
+                s.vx += (0 - s.vx) * Math.min(1, dt * 3);
+                s.vy += (0 - s.vy) * Math.min(1, dt * 3);
+            } else if (gd > 4) {
+                s.vx += ((gx / gd) * maxv - s.vx) * k;
+                s.vy += ((gy / gd) * maxv - s.vy) * k;
+            } else if (!s.shark) {
+                wander(s);
+            }
+
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            clamp(s);
+
+            var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
+            if (speed > 8) {
+                var want = Math.atan2(s.vy, s.vx) * 180 / Math.PI;
+                var diff = ((want - s.angle + 540) % 360) - 180;
+                s.angle += diff * Math.min(1, dt * 4);
+            }
+            draw(s);
         }
-        draw();
         schedule();
     }
 
@@ -312,17 +346,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     window.addEventListener("resize", measure);
 
     document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) {
-            last = 0;
-            schedule();
-        }
+        if (!document.hidden) { last = 0; schedule(); }
     });
 
     measure();
-    pickTarget();
-
     if (reduce.matches) {
-        el.style.opacity = "0.3";
+        for (var m = 0; m < sprites.length; m++) sprites[m].el.style.opacity = "0.3";
         return;
     }
     schedule();
