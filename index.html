@@ -11,7 +11,7 @@
 
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -38,6 +38,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 
 <body>
+
+    <!-- مؤشر العمق: سلحفاة تنزل مع الصفحة وفقاعات تصعد -->
+    <aside class="sea" aria-hidden="true">
+        <div class="sea__rig" id="sea-rig">
+            <svg class="sea__turtle" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="27" cy="24" rx="16" ry="12" fill="#00b7ff" fill-opacity="0.14"/>
+                        <path d="M27 12v24M16.5 17.5c6.5 4 14.5 4 21 0M16.5 30.5c6.5-4 14.5-4 21 0" stroke-width="1.2" opacity="0.65"/>
+                        <circle cx="48" cy="24" r="6" fill="#00b7ff" fill-opacity="0.14"/>
+                        <circle cx="50" cy="22.5" r="1.1" fill="#00b7ff" stroke="none"/>
+                        <ellipse cx="18" cy="10" rx="6" ry="3" transform="rotate(-28 18 10)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="18" cy="38" rx="6" ry="3" transform="rotate(28 18 38)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="36" cy="11" rx="5" ry="2.6" transform="rotate(22 36 11)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <ellipse cx="36" cy="37" rx="5" ry="2.6" transform="rotate(-22 36 37)" fill="#00b7ff" fill-opacity="0.14"/>
+                        <path d="M11 24H4"/>
+                    </g>
+                </svg>
+            <div class="sea__bubbles">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="sea__readout">
+                <span class="sea__label">DEPTH</span>
+                <span class="sea__depth" id="sea-depth">0 m</span>
+            </div>
+        </div>
+    </aside>
     
 
  <div class="message">
@@ -102,6 +128,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 
     <section class="about" id="education">
+        <div class="sea-fauna fauna--jelly">
+            <svg viewBox="0 0 80 100" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 46c0-19 14-34 32-34s32 15 32 34c-10 6-21 9-32 9S18 52 8 46z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M22 53c-2 11 2 17 0 26M33 55c-2 13 2 19 0 28M47 55c-2 13 2 19 0 28M58 53c-2 11 2 17 0 26" stroke-width="1.5" opacity="0.75"/>
+                </g>
+            </svg>
+        </div>
         <div class="container">
             <div class="div_text">
                 <h5>EDUCATION AND SKILLS</h5>
@@ -151,6 +185,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
     <section class="services" id="Former">
+        <div class="sea-fauna fauna--squid">
+            <svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M40 6c9 0 15 13 15 28 0 12-6 20-15 20s-15-8-15-20C25 19 31 6 40 6z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M25 20L15 10M55 20l10-10" stroke-width="1.8"/>
+                    <path d="M32 57c-3 12-7 20-11 27M40 57c0 14-1 24-2 31M48 57c3 12 7 20 11 27M36 57c-1 14-3 24-5 31M44 57c1 14 3 24 5 31" stroke-width="1.4" opacity="0.75"/>
+                </g>
+            </svg>
+        </div>
         <div class="container">
             <div class="top_section">
                 <h2>My <span>Former Appointments</span></h2>
@@ -208,6 +251,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
     <section class="projects" id="some">
+        <div class="sea-fauna fauna--lantern">
+            <svg viewBox="0 0 110 70" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 36c12-14 34-20 52-12 8 4 12 8 12 12s-4 8-12 12c-18 8-40 2-52-12z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M18 36L4 22v28z" stroke-width="1.8"/>
+                    <circle cx="76" cy="31" r="2.2" fill="#00b7ff" stroke="none"/>
+                    <circle cx="86" cy="45" r="3.4" fill="#00b7ff" fill-opacity="0.35" stroke-width="1.2"/>
+                </g>
+            </svg>
+        </div>
         <div class="container">
             <div class="top_section">
                 <h2>Explore my Popular <span>Some PUBLICATIONS</span></h2>
@@ -326,6 +379,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
     <section class="contact" id="contact">
+        <div class="sea-fauna fauna--angler">
+            <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#00b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 44c0-15 17-26 37-26 17 0 30 9 35 20 4-3 8-6 12-10-2 8-2 12 0 20-4-4-8-7-12-10-5 11-18 20-35 20-20 0-37-11-37-14z" fill="#00b7ff" fill-opacity="0.12"/>
+                    <path d="M84 34l4 4-4 4 4 4-4 4" stroke-width="1.3"/>
+                    <path d="M32 19c-3-8 3-15 12-15" stroke-width="1.8"/>
+                    <circle cx="46" cy="3" r="4" fill="#00b7ff" fill-opacity="0.4" stroke-width="1.5"/>
+                    <circle cx="62" cy="33" r="2" fill="#00b7ff" stroke="none"/>
+                </g>
+            </svg>
+        </div>
         <div class="top_section">
             <h2>Contact <span>Me</span></h2>
         </div>
@@ -398,7 +462,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
 
 
 
