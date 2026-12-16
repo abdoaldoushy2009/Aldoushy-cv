@@ -69,50 +69,6 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     }
 });
 
-// مؤشر العمق: السلحفاة تنزل مع الصفحة ويظهر العمق بالأمتار
-(function () {
-    var rig = document.getElementById("sea-rig");
-    var depth = document.getElementById("sea-depth");
-    if (!rig) return;
-    var MAX_DEPTH = 480;
-    var maxScroll = 0;
-    var ticking = false;
-
-    function measure() {
-        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    }
-
-    function update() {
-        ticking = false;
-        var y = window.scrollY || window.pageYOffset || 0;
-        var p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
-        var travel = Math.max(0, window.innerHeight - 240);
-        rig.style.transform = "translate3d(0," + (84 + p * travel).toFixed(1) + "px,0)";
-        if (depth) {
-            depth.textContent = (Math.round(p * MAX_DEPTH / 5) * 5) + " m";
-        }
-    }
-
-    function onScroll() {
-        if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(update);
-        }
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () {
-        measure();
-        update();
-    });
-    window.addEventListener("load", function () {
-        measure();
-        update();
-    });
-    measure();
-    update();
-})();
-
 // نموذج التواصل: يفتح برنامج البريد عند الزائر ومكتوب فيه عنوان المستلم
 (function () {
     var form = document.getElementById("contact-form");
@@ -232,4 +188,142 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     sections.forEach(function (s) {
         observer.observe(s);
     });
+})();
+
+// كائن بيعوم في الخلفية: بيتحرك بهدوء في الصفحة ويهرب لما الماوس يقرب منه
+(function () {
+    var el = document.getElementById("swimmer");
+    if (!el) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    var x = W * 0.12;
+    var y = H * 0.22;
+    var tx = x;
+    var ty = y;
+    var facing = 1;
+    var SPEED = 26;
+    var boost = 0;
+    var wait = 0.6;
+    var last = 0;
+    var raf = 0;
+    var FLEE = 170;
+    var pointer = { x: -9999, y: -9999 };
+
+    function size() {
+        return window.innerWidth < 700 ? 38 : 54;
+    }
+
+    function clamp() {
+        var w = size();
+        var h = w * 0.58;
+        x = Math.min(Math.max(x, 4), Math.max(4, W - w - 4));
+        y = Math.min(Math.max(y, 4), Math.max(4, H - h - 4));
+    }
+
+    function draw() {
+        el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scaleX(" + facing + ")";
+    }
+
+    function measure() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        var w = size();
+        el.style.width = w + "px";
+        el.style.height = (w * 0.58).toFixed(1) + "px";
+        clamp();
+        draw();
+    }
+
+    function pickTarget() {
+        var pad = 24;
+        tx = pad + Math.random() * Math.max(20, W - 2 * pad);
+        ty = pad + Math.random() * Math.max(20, H - 2 * pad);
+        wait = 0.4 + Math.random() * 1.8;
+    }
+
+    function flee() {
+        var dx = x - pointer.x;
+        var dy = y - pointer.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var reach = 240 + Math.random() * 140;
+        tx = x + (dx / d) * reach;
+        ty = y + (dy / d) * reach;
+        var w = size();
+        tx = Math.min(Math.max(tx, 6), Math.max(6, W - w - 6));
+        ty = Math.min(Math.max(ty, 6), Math.max(6, H - w * 0.58 - 6));
+        boost = 1.2;
+    }
+
+    function step(now) {
+        raf = 0;
+        if (document.hidden) {
+            last = 0;
+            return;
+        }
+        if (!last) last = now;
+        var dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        var dx = pointer.x - x;
+        var dy = pointer.y - y;
+        if (Math.sqrt(dx * dx + dy * dy) < FLEE) {
+            flee();
+        }
+        if (boost > 0) boost = Math.max(0, boost - dt);
+
+        if (wait > 0) {
+            wait -= dt;
+        } else {
+            var gx = tx - x;
+            var gy = ty - y;
+            var gd = Math.sqrt(gx * gx + gy * gy);
+            if (gd < 8) {
+                pickTarget();
+            } else {
+                var v = (boost > 0 ? 165 : SPEED) * dt;
+                var sx = (gx / gd) * v;
+                x += sx;
+                y += (gy / gd) * v;
+                if (Math.abs(sx) > 0.2) {
+                    facing = sx > 0 ? 1 : -1;
+                }
+                clamp();
+            }
+        }
+        draw();
+        schedule();
+    }
+
+    function schedule() {
+        if (!raf) raf = window.requestAnimationFrame(step);
+    }
+
+    window.addEventListener("pointermove", function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", function () {
+        pointer.x = -9999;
+        pointer.y = -9999;
+    }, { passive: true });
+
+    window.addEventListener("resize", measure);
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            last = 0;
+            schedule();
+        }
+    });
+
+    measure();
+    pickTarget();
+
+    if (reduce.matches) {
+        el.style.opacity = "0.3";
+        return;
+    }
+    schedule();
 })();
