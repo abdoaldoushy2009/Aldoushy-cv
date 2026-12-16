@@ -224,6 +224,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         s.retarget = 1 + Math.random() * 2.5;
         if (first) s.x = 40 + Math.random() * Math.max(40, W - s.w - 80);
         else s.x = s.dir > 0 ? -s.w - 30 : W + 30;
+        s.depth = 0.88 + Math.random() * 0.24;
+        s.freqY = 0.12 + Math.random() * 0.16;
+        s.ampY = 26 + Math.random() * 54;
+        s.surge = Math.random() * TAU;
+        s.driftT = Math.random() * 10;
+        s.yHome = s.y;
         s.flip = s.dir > 0 ? -1 : 1;
         s.vx = s.dir * s.cruise;
         s.vy = 0;
@@ -286,7 +292,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     function draw(s) {
         var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
         var bob = Math.sin(s.phase) * (s.role === "hunter" ? 1.5 : 2.0);
-        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg)";
+        s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg) scale(" + (s.depth || 1).toFixed(3) + ")";
+        s.el.style.opacity = (0.6 + ((s.depth || 1) - 0.88) * 0.9).toFixed(2);
         if (s.flipEl) s.flipEl.style.transform = "scaleX(" + s.flip + ")";
         for (var i = 0; i < s.parts.length; i++) {
             var p = s.parts[i];
@@ -311,11 +318,15 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             var cy = s.y + s.h / 2;
             var boost = 1;
 
-            s.retarget -= dt;
-            if (s.retarget <= 0) {
-                s.retarget = 1.4 + Math.random() * 3;
-                var bottomT = Math.max(top + 10, H - s.h - 12);
-                s.yTarget = top + Math.random() * (bottomT - top);
+            // انسياب طبيعي: مسار متموج ببطء حوالين خط البيت، مش قفزات
+            s.driftT += dt;
+            var bottomT = Math.max(top + 10, H - s.h - 12);
+            var home = Math.min(Math.max(s.yHome, top), bottomT);
+            s.yTarget = home + Math.sin(s.driftT * s.freqY * TAU + s.surge) * s.ampY;
+            s.yTarget = Math.min(Math.max(s.yTarget, top), bottomT);
+            // خط البيت نفسه بيميل بحرية كل فترة
+            if (Math.random() < dt * 0.08) {
+                s.yHome = top + Math.random() * (bottomT - top);
             }
 
             if (s.role === "prey") {
@@ -369,7 +380,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 if (s.bite <= 0) s.el.classList.remove("is-biting");
             }
 
-            var wantVx = s.dir * s.cruise * boost;
+            var surge = 1 + 0.16 * Math.sin(s.phase * 0.5 + s.surge);
+            var wantVx = s.dir * s.cruise * boost * surge;
             s.vx += (wantVx - s.vx) * (1 - Math.exp(-dt * 2.4));
             var wantVy = (s.yTarget - s.y) * 1.5;
             wantVy = Math.max(-64, Math.min(64, wantVy));
