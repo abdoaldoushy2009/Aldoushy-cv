@@ -253,7 +253,9 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
 
     function clamp(s) {
         s.x = Math.min(Math.max(s.x, -s.w * 0.2), Math.max(-s.w * 0.2, W - s.w * 0.8));
-        s.y = Math.min(Math.max(s.y, -s.h * 0.2), Math.max(-s.h * 0.2, H - s.h * 0.8));
+        var floorY = -s.h * 0.2;
+        if (headerBox) floorY = Math.max(floorY, headerBox.bottom + 4);
+        s.y = Math.min(Math.max(s.y, floorY), Math.max(floorY, H - s.h * 0.8));
     }
 
     function wander(s) {
@@ -533,31 +535,6 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                         } else {
                             var sv = (dyc < 0 ? -1 : 1) * oy * 0.35;
                             A.y += sv; B.y -= sv;
-                        }
-                    }
-                }
-            }
-        }
-        for (var pass2 = 0; pass2 < 2; pass2++) {
-            for (var q = 0; q < sprites.length; q++) {
-                var Q = sprites[q];
-                if (headerBox && headerBox.height > 10) {
-                    var top = headerBox.bottom + 6;
-                    if (Q.y < top && Q.y + Q.h > headerBox.top) {
-                        Q.y = top;
-                        if (Q.vy < 0) Q.vy = 0;
-                    }
-                }
-                for (var r = 0; r < keepouts.length; r++) {
-                    var K = keepouts[r];
-                    if (headerBox && Math.abs(K.y0 - (headerBox.top - 16)) < 2) continue;
-                    var ox2 = Math.min(Q.x + Q.w, K.x1) - Math.max(Q.x, K.x0);
-                    var oy2 = Math.min(Q.y + Q.h, K.y1) - Math.max(Q.y, K.y0);
-                    if (ox2 > 0 && oy2 > 0) {
-                        if (ox2 < oy2) {
-                            Q.x += (Q.x + Q.w / 2 < (K.x0 + K.x1) / 2 ? -1 : 1) * ox2 * 0.3;
-                        } else {
-                            Q.y += (Q.y + Q.h / 2 < (K.y0 + K.y1) / 2 ? -1 : 1) * oy2 * 0.3;
                         }
                     }
                 }
