@@ -717,7 +717,7 @@ footer .phone-numbers{
   left: 0;
   width: 100%;
   height: 100px;
-  background: url("../img/wave.svg");
+  background: url("https://abdoaldoushy2009.github.io/Aldoushy-cv/img/wave.svg");
   background-repeat: repeat-x;
   background-size: 1000px 100px;
 }
@@ -1910,7 +1910,7 @@ body.is-diving section{
 /* ---- humpback whale (batch 5) ---- */
 .whale{ display:none !important; }
 .humpback{position:fixed;left:0;bottom:26vh;width:clamp(300px,44vw,720px);pointer-events:none;z-index:-1;
-  opacity:0.34;filter:brightness(0.55) saturate(0.7) blur(0.7px);will-change:transform;
+  opacity:0.26;filter:brightness(0.45) saturate(0.65) blur(0.9px);will-change:transform;
   animation:hbCross 84s linear infinite;animation-delay:18s}
 .hb-in{position:relative;width:100%;aspect-ratio:1360/522;transform-origin:50% 55%;animation:hbRoll 13s ease-in-out infinite alternate}
 .hb-in img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1922,6 +1922,60 @@ body.is-diving section{
 @keyframes hbFin{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
 @media (max-width:700px){.humpback{width:clamp(220px,62vw,340px);opacity:0.3}}
 @media (prefers-reduced-motion:reduce){.humpback{display:none}}
+
+/* ===== لوحة إعدادات الصفحة ===== */
+.fx-open{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border:1px solid rgba(120,210,255,.45);border-radius:999px;
+  background:rgba(6,22,38,.82);color:#bfe9ff;font:600 13px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.fx-open:hover{background:rgba(10,38,62,.92);color:#e6f8ff}
+.fx-open .fx-ico{font-size:16px;line-height:1}
+.fx-open.hidden{opacity:0;pointer-events:none;transform:translateY(6px)}
+.fx-panel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:61;
+  background:rgba(5,18,32,.96);backdrop-filter:blur(12px);border-left:1px solid rgba(120,210,255,.22);
+  display:flex;flex-direction:column;transform:translateX(102%);transition:transform .32s ease;
+  font:14px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#dff3ff;
+  direction:rtl;text-align:right}
+.fx-panel.open{transform:translateX(0)}
+.fx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;
+  border-bottom:1px solid rgba(120,210,255,.16)}
+.fx-head strong{font-size:15px}
+.fx-head span{display:block;font-size:11.5px;color:#8fc3e0;font-weight:400}
+.fx-close{background:none;border:0;color:#9fd4ee;font-size:18px;cursor:pointer;padding:4px 8px}
+.fx-close:hover{color:#fff}
+.fx-body{flex:1;overflow-y:auto;padding:6px 0 10px}
+.fx-group{padding:6px 0 2px}
+.fx-group h4{margin:12px 16px 6px;font-size:12px;letter-spacing:.04em;color:#7fd0f5;font-weight:700}
+.fx-group h4 span{color:#5f93ad;font-weight:400;font-size:10.5px}
+.fx-row{padding:7px 16px;border-bottom:1px solid rgba(120,210,255,.07)}
+.fx-lab{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.fx-ar{font-size:13.5px}
+.fx-en{display:block;font-size:10.5px;color:#79a8c2}
+.fx-sw{flex:0 0 auto;width:42px;height:22px;border-radius:999px;border:1px solid rgba(120,210,255,.5);
+  background:#1d6fa5;position:relative;cursor:pointer;transition:background .2s}
+.fx-sw::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;
+  background:#eaf9ff;transition:transform .2s}
+.fx-sw.off{background:#243444;border-color:rgba(120,210,255,.22)}
+.fx-sw.off::after{transform:translateX(-20px);background:#7e97a8}
+.fx-sl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.fx-sl input[type=range]{flex:1;height:3px;-webkit-appearance:none;appearance:none;background:rgba(120,210,255,.28);
+  border-radius:3px;outline:none;cursor:pointer}
+.fx-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:#5fc8f5;border:0;cursor:pointer}
+.fx-sl input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#5fc8f5;border:0}
+.fx-val{min-width:44px;text-align:left;font-size:11px;color:#8fc3e0;font-variant-numeric:tabular-nums;direction:ltr}
+.fx-foot{padding:12px 16px;border-top:1px solid rgba(120,210,255,.16)}
+.fx-reset{width:100%;padding:9px;border-radius:8px;border:1px solid rgba(120,210,255,.4);
+  background:rgba(15,50,80,.7);color:#d6f2ff;font:600 13px system-ui,sans-serif;cursor:pointer}
+.fx-reset:hover{background:rgba(25,80,120,.8)}
+.fx-note{margin:8px 0 0;font-size:10.5px;color:#6f9cb4;line-height:1.5}
+@media (max-width:700px){ .fx-open{padding:9px 12px} .fx-open-txt{display:none} .fx-panel{width:100vw} }
+/* مفاتيح الإطفاء */
+body.fx-no-glow .swimmer{filter:none !important}
+body.fx-no-ripple .is-rippling{animation:none !important;filter:none !important}
+body.fx-flat-bg{--deep:0 !important}
+body.fx-flat-bg .deep-tint{display:none !important}
+body.fx-no-dive .is-diving{animation:none !important}
 
 </style>
 
@@ -3559,6 +3613,250 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
   window.__dolphinRun=run;
   setTimeout(run, 9000);
   setInterval(run, 78000);
+})();
+
+</script>
+    <script>
+/* ===== لوحة التحكم: كل تفصيل في الصفحة بمفتاح وسرعة ووضوح وحجم ===== */
+(function () {
+    "use strict";
+    var KEY = "aldoushy-fx-v1";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var GROUPS = [
+        {
+            name: "السطـح",
+            en: "Surface",
+            items: [
+                { id: "caustics", ar: "إضاءة المية", en: "Water light", sel: ".sea-caustics", speed: true, opacity: true },
+                { id: "rays", ar: "أشعة الضوء", en: "God rays", sel: ".sea-rays", speed: true, opacity: true, size: true },
+                { id: "bubbles", ar: "فقاعات الصفحة", en: "Bubbles", sel: "#bubbles", speed: true, opacity: true, size: true },
+                { id: "trail", ar: "فقاعات ورا الماوس", en: "Pointer bubbles", sel: ".sea-trail", opacity: true }
+            ]
+        },
+        {
+            name: "وسط المية",
+            en: "Mid water",
+            items: [
+                { id: "swimmers", ar: "القرش والسمك", en: "Shark and fish", sel: ".swim-box", speed: true, opacity: true, size: true },
+                { id: "bait", ar: "السرب الفضي", en: "Bait ball", sel: ".sea-bait", speed: true, opacity: true, size: true },
+                { id: "snow", ar: "الجزيئات", en: "Marine snow", sel: ".sea-snow", speed: true, opacity: true },
+                { id: "jelly", ar: "قنديل البحر", en: "Jellyfish", sel: ".sea-jelly", speed: true, opacity: true, size: true },
+                { id: "weed", ar: "الطحالب", en: "Seaweed", sel: ".sea-weed", speed: true, opacity: true, size: true },
+                { id: "tip", ar: "اسم السمكة عند الوقوف عليها", en: "Fish names", sel: ".fish-tip", opacity: false }
+            ]
+        },
+        {
+            name: "العمق",
+            en: "Deep",
+            items: [
+                { id: "reef", ar: "الشعبة والصخور", en: "Reef", sel: "#reef", opacity: true, size: true },
+                { id: "sunk", ar: "الغرقان في الخلفية", en: "Sunken objects", sel: ".sea-sunk", opacity: true, size: true },
+                { id: "rockbub", ar: "فقاعات من الصخور", en: "Rock bubbles", sel: ".sea-rock-bub", speed: true, opacity: true },
+                { id: "whale", ar: "الحوت", en: "Whale", sel: ".humpback", speed: true, opacity: true, size: true },
+                { id: "glow", ar: "لمعان السمك في الغامق", en: "Bioluminescence", body: "fx-no-glow" },
+                { id: "deepbg", ar: "الخلفية تغمق مع النزول", en: "Darkening depth", body: "fx-flat-bg" }
+            ]
+        },
+        {
+            name: "الواجهة",
+            en: "Interface",
+            items: [
+                { id: "torch", ar: "نور الغواص بدل الماوس", en: "Diver light", sel: ".sea-torch", opacity: true },
+                { id: "depth", ar: "عدّاد العمق", en: "Depth meter", sel: ".depth-meter", opacity: true },
+                { id: "ripple", ar: "رعشة الكلام", en: "Text ripple", body: "fx-no-ripple" },
+                { id: "dive", ar: "إحساس الغوص أول ما تفتح", en: "Dive-in intro", body: "fx-no-dive" },
+                { id: "wave", ar: "الموجة في الفوتر", en: "Footer wave", sel: ".waves", speed: true, opacity: true },
+                { id: "sound", ar: "الصوت", en: "Sound", sel: ".sound-btn", keep: true }
+            ]
+        }
+    ];
+
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { store = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function cfg(id) { return store[id] || (store[id] = {}); }
+
+    var els = {};
+    function root(it) {
+        if (it.sel) {
+            if (!(it.id in els)) els[it.id] = document.querySelector(it.sel);
+            return els[it.id];
+        }
+        return null;
+    }
+
+    var baseDur = new WeakMap();
+    function scaleSpeed(el, sp) {
+        if (!el || !el.style) return;
+        var list = [el].concat(Array.prototype.slice.call(el.querySelectorAll("*")));
+        for (var i = 0; i < list.length; i++) {
+            var n = list[i];
+            if (!n.style || n.tagName === "IMG") continue;
+            var d = baseDur.get(n);
+            if (d === undefined) {
+                d = getComputedStyle(n).animationDuration || "0s";
+                baseDur.set(n, d);
+            }
+            if (!d || d === "0s") continue;
+            var parts = d.split(",").map(function (v) {
+                v = v.trim();
+                var num = parseFloat(v) || 0;
+                var unit = /ms$/.test(v) ? "ms" : "s";
+                var val = num / (sp || 1);
+                return (unit === "ms" ? val.toFixed(0) : val.toFixed(3)) + unit;
+            });
+            n.style.animationDuration = parts.join(", ");
+        }
+    }
+
+    function apply(it) {
+        var c = cfg(it.id);
+        var on = c.on !== false;
+        var sp = c.speed || 1;
+        var op = c.opacity === undefined ? 1 : c.opacity;
+        var sz = c.size || 1;
+        if (it.body) {
+            document.body.classList.toggle(it.body, !on);
+            return;
+        }
+        var el = root(it);
+        if (!el) return;
+        el.style.display = on ? "" : "none";
+        if (!on) return;
+        if (it.opacity) el.style.opacity = String(op);
+        if (it.speed) scaleSpeed(el, sp);
+        if (it.size) el.style.zoom = String(sz);
+    }
+
+    function applyAll() {
+        GROUPS.forEach(function (g) { g.items.forEach(apply); });
+    }
+
+    /* ---------- الواجهة ---------- */
+    function build() {
+        var btn = document.createElement("button");
+        btn.className = "fx-open";
+        btn.type = "button";
+        btn.setAttribute("aria-label", "إعدادات الصفحة / Page settings");
+        btn.innerHTML = '<span class="fx-ico">⚙</span><span class="fx-open-txt">الإعدادات</span>';
+
+        var panel = document.createElement("aside");
+        panel.className = "fx-panel";
+        panel.setAttribute("aria-hidden", "true");
+
+        var head = document.createElement("div");
+        head.className = "fx-head";
+        head.innerHTML = '<strong>إعدادات الصفحة</strong><span>كل تفصيل تحت تحكمك</span>';
+        var close = document.createElement("button");
+        close.className = "fx-close";
+        close.type = "button";
+        close.setAttribute("aria-label", "إغلاق");
+        close.textContent = "✕";
+        head.appendChild(close);
+        panel.appendChild(head);
+
+        var body = document.createElement("div");
+        body.className = "fx-body";
+        panel.appendChild(body);
+
+        GROUPS.forEach(function (g) {
+            var sec = document.createElement("section");
+            sec.className = "fx-group";
+            var h = document.createElement("h4");
+            h.innerHTML = g.name + ' <span>' + g.en + "</span>";
+            sec.appendChild(h);
+
+            g.items.forEach(function (it) {
+                var row = document.createElement("div");
+                row.className = "fx-row";
+
+                var lab = document.createElement("label");
+                lab.className = "fx-lab";
+                lab.innerHTML = '<span class="fx-ar">' + it.ar + '</span><span class="fx-en">' + it.en + "</span>";
+
+                var sw = document.createElement("button");
+                sw.type = "button";
+                sw.className = "fx-sw";
+                sw.setAttribute("role", "switch");
+                var c = cfg(it.id);
+                sw.setAttribute("aria-checked", c.on === false ? "false" : "true");
+                sw.classList.toggle("off", c.on === false);
+                sw.addEventListener("click", function () {
+                    var cc = cfg(it.id);
+                    cc.on = cc.on === false;
+                    sw.setAttribute("aria-checked", cc.on ? "true" : "false");
+                    sw.classList.toggle("off", !cc.on);
+                    save(); apply(it);
+                });
+                lab.appendChild(sw);
+                row.appendChild(lab);
+
+                function slider(name, min, max, step, def, fmt) {
+                    var wrap = document.createElement("div");
+                    wrap.className = "fx-sl";
+                    var v = document.createElement("span");
+                    v.className = "fx-val";
+                    var inp = document.createElement("input");
+                    inp.type = "range";
+                    inp.min = min; inp.max = max; inp.step = step;
+                    var cur = cfg(it.id)[name];
+                    inp.value = cur === undefined ? def : cur;
+                    function show() { v.textContent = fmt(inp.value); }
+                    show();
+                    inp.addEventListener("input", function () {
+                        cfg(it.id)[name] = parseFloat(inp.value);
+                        show(); save(); apply(it);
+                    });
+                    wrap.appendChild(inp);
+                    wrap.appendChild(v);
+                    return wrap;
+                }
+
+                if (it.speed) row.appendChild(slider("speed", 0, 3, 0.1, 1, function (v) { return "×" + (+v).toFixed(1); }));
+                if (it.opacity) row.appendChild(slider("opacity", 0, 1, 0.05, 1, function (v) { return Math.round(v * 100) + "%"; }));
+                if (it.size) row.appendChild(slider("size", 0.4, 2, 0.05, 1, function (v) { return Math.round(v * 100) + "%"; }));
+                sec.appendChild(row);
+            });
+            body.appendChild(sec);
+        });
+
+        var foot = document.createElement("div");
+        foot.className = "fx-foot";
+        var reset = document.createElement("button");
+        reset.type = "button";
+        reset.className = "fx-reset";
+        reset.textContent = "إرجاع كل حاجة زي الأصل";
+        reset.addEventListener("click", function () {
+            try { localStorage.removeItem(KEY); } catch (e) {}
+            location.reload();
+        });
+        var note = document.createElement("p");
+        note.className = "fx-note";
+        note.textContent = "اختياراتك بتتحفظ في المتصفح وبترجع زي ما هي بعد إعادة التحميل.";
+        foot.appendChild(reset); foot.appendChild(note);
+        panel.appendChild(foot);
+
+        document.body.appendChild(btn);
+        document.body.appendChild(panel);
+
+        function open() { panel.classList.add("open"); panel.setAttribute("aria-hidden", "false"); btn.classList.add("hidden"); }
+        function shut() { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); btn.classList.remove("hidden"); }
+        btn.addEventListener("click", open);
+        close.addEventListener("click", shut);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+    }
+
+    function start() {
+        applyAll();
+        build();
+        applyAll();
+        /* عناصر بتتعمل بعدين (السمك، السرب) نعيد عليها مرة كمان */
+        setTimeout(applyAll, 1200);
+        setTimeout(applyAll, 3000);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
 })();
 
 </script>
