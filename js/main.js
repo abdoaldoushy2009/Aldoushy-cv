@@ -428,8 +428,11 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     var esc = s.bias * (0.55 + 0.3 * Math.sin(s.phase * 0.6 + s.bias));
                     var ux = (rx / rm) * Math.cos(esc) - (ry / rm) * Math.sin(esc);
                     var uy = (rx / rm) * Math.sin(esc) + (ry / rm) * Math.cos(esc);
-                    s.tx = s.x + ux * 460;
-                    s.ty = s.y + uy * 460;
+                    var pad2 = 46;
+                    var ex = s.x + ux * 460 - uy * 90 * s.bias;
+                    var ey = s.y + uy * 460 + ux * 90 * s.bias;
+                    s.tx = Math.min(Math.max(ex, pad2), Math.max(pad2, W - s.w - pad2));
+                    s.ty = Math.min(Math.max(ey, pad2), Math.max(pad2, H - s.h - pad2));
                     s.wait = 0;
                     s.alert = Math.max(s.alert, 0.5);
                 } else if (s.alert <= 0 && s.wait <= 0) {
@@ -439,19 +442,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 wander(s);
             }
 
-            var kp = keepoutPush(cx, cy);
-            if (kp) {
-                s.tx = s.x + kp[0] * 340;
-                s.ty = s.y + kp[1] * 340;
-                s.wait = 0;
-                s.alert = Math.max(s.alert, 0.2);
-            }
-
             if (s.bite > 0) {
                 s.bite -= dt;
                 if (s.bite <= 0) s.el.classList.remove("is-biting");
             }
 
+            if (s.tx < -s.w || s.tx > W || s.ty < -s.h || s.ty > H) wander(s);
             var gx = s.tx - s.x;
             var gy = s.ty - s.y;
             var gd = Math.sqrt(gx * gx + gy * gy);
