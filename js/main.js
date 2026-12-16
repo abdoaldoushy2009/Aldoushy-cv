@@ -1,40 +1,5 @@
 
- // Function to toggle visibility based on screen size
-function toggleVisibility() {
-  const messageDiv = document.querySelector(".message");
-  const otherContent = document.querySelectorAll("body > *:not(.message)");
-
-  if (window.innerWidth <= 1001 && window.innerHeight <= 745) {
-    // Show the message and hide other content
-    messageDiv.style.display = "block";
-    otherContent.forEach((element) => {
-      if (element !== messageDiv) {
-        element.style.display = "none";
-      }
-    });
-  } else {
-    // Hide the message and show other content
-    messageDiv.style.display = "none";
-    otherContent.forEach((element) => {
-      if (element !== messageDiv) {
-        element.style.display = "block";
-      }
-    });
-  }
-}
-
-// Run the function on page load and window resize
-window.addEventListener("load", toggleVisibility);
-window.addEventListener("resize", toggleVisibility);
-
-
-
-
-    // Check viewport size on load and resize
-    window.addEventListener('load', checkViewport);
-    window.addEventListener('resize', checkViewport);
-
-// كود JavaScript
+ // كود JavaScript
 
 // إضافة class active إلى الهيدر عند التمرير
 let header = document.querySelector("header");
@@ -105,7 +70,7 @@ document.getElementById("some-nav").addEventListener("click", function (event) {
 
 document.getElementById("Contact_nav").addEventListener("click", function (event) {
     event.preventDefault();
-    document.getElementById("contact-forms").scrollIntoView({
+    document.getElementById("contact").scrollIntoView({
         behavior: 'smooth'
     });
 });
