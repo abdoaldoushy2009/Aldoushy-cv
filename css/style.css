@@ -1030,11 +1030,11 @@ img{
     position: fixed;
     top: 0;
     left: 0;
-    width: 54px;
-    height: 32px;
+    width: 72px;
+    height: 42px;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.45;
+    opacity: 0.5;
     will-change: transform;
     transform: translate3d(12vw, 22vh, 0);
 }
@@ -1059,7 +1059,9 @@ img{
 
 @media (max-width: 768px){
     .swimmer{
-        opacity: 0.4;
+        width: 46px;
+        height: 27px;
+        opacity: 0.45;
     }
 }
 
