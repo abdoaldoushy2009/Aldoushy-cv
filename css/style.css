@@ -1025,78 +1025,79 @@ img{
     position: relative;
 }
 
-/* كائنات حقيقية بتسبح: صور دائرية صغيرة، سمكة بتلف، وقروش بتجري ورا الماوس */
+/* قرش مقصوص من غير خلفية، جسمه مقسوم نصين عند النص فالديل بيتحرك لوحده */
 .swimmer{
     position: fixed;
     top: 0;
     left: 0;
-    width: 92px;
-    height: 92px;
+    width: 250px;
+    height: 99.7px;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.62;
+    opacity: 0.82;
     will-change: transform;
     transform: translate3d(10vw, 20vh, 0);
 }
 
-.swimmer img{
+.swimmer--small{
+    width: 150px;
+    height: 59.8px;
+    opacity: 0.72;
+}
+
+.shark-bite,
+.shark-flip{
     display: block;
+    position: relative;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 2px solid rgba(0,183,255,0.5);
-    box-shadow: 0 0 0 8px rgba(0,183,255,0.06), 0 14px 34px rgba(0,0,0,0.6);
-    animation: swimBeat 2.1s ease-in-out infinite;
 }
 
-.swimmer--fish{
-    width: 62px;
-    height: 62px;
-    opacity: 0.5;
+.shark-flip img{
+    position: absolute;
+    top: 0;
+    display: block;
 }
 
-.swimmer--small{
-    width: 58px;
-    height: 58px;
-    opacity: 0.5;
+.shark-front{
+    left: 0;
+    width: 49.913%;
+    transform-origin: 100% 55%;
 }
 
-.swimmer.is-biting img{
-    animation: biteSnap 0.4s ease-out;
+.shark-back{
+    left: 45.407%;
+    width: 54.593%;
+    transform-origin: 8.254% 54.783%;
 }
 
-@keyframes swimBeat{
-    0%, 100%{ transform: rotate(-3deg) scale(1.00, 0.975); }
-    50%{ transform: rotate(3deg) scale(0.975, 1.02); }
+.swimmer.is-biting .shark-bite{
+    animation: biteSnap 0.42s ease-out;
 }
 
 @keyframes biteSnap{
-    0%{ transform: scale(1) rotate(0); }
-    35%{ transform: scale(1.32) rotate(-7deg); }
-    65%{ transform: scale(0.92) rotate(5deg); }
-    100%{ transform: scale(1) rotate(0); }
+    0%{ transform: scale(1); }
+    30%{ transform: scale(1.26) rotate(-4deg); }
+    62%{ transform: scale(0.94) rotate(2deg); }
+    100%{ transform: scale(1); }
 }
 
 @media (max-width: 768px){
     .swimmer{
-        width: 68px;
-        height: 68px;
-        opacity: 0.55;
-    }
-    .swimmer--fish{
-        width: 48px;
-        height: 48px;
+        width: 150px;
+        height: 59.8px;
+        opacity: 0.76;
     }
     .swimmer--small{
-        width: 46px;
-        height: 46px;
+        width: 108px;
+        height: 43.1px;
+        opacity: 0.68;
     }
 }
 
 @media (prefers-reduced-motion: reduce){
-    .swimmer img{
-        animation: none;
+    .swimmer{
+        opacity: 0.3;
     }
 }
 
@@ -1184,69 +1185,9 @@ img{
     animation-play-state: paused;
 }
 
-/* صور الكائنات: دوائر صغيرة عند حدود السيكشن */
-.sea-fauna{
-    position: absolute;
-    z-index: 0;
-    opacity: 0.5;
-    pointer-events: none;
-}
-
-.sea-fauna img{
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 50%;
-    border: 2px solid rgba(0,183,255,0.5);
-    box-shadow: 0 0 0 7px rgba(0,183,255,0.06), 0 10px 26px rgba(0,0,0,0.55);
-}
-
-.fauna--jelly{
-    top: 16%;
-    right: 8px;
-    width: 92px;
-}
-
-.fauna--squid{
-    bottom: 12%;
-    left: 8px;
-    width: 74px;
-}
-
-.fauna--lantern{
-    top: 42%;
-    right: 6px;
-    width: 96px;
-}
-
-.fauna--angler{
-    bottom: 14%;
-    left: 6px;
-    width: 110px;
-}
-
 @media (max-width: 768px){
     .bubble:nth-child(n+9){
         display: none;
-    }
-    .sea-fauna{
-        opacity: 0.42;
-    }
-    .fauna--jelly{
-        right: 4px;
-        width: 64px;
-    }
-    .fauna--squid{
-        left: 4px;
-        width: 54px;
-    }
-    .fauna--lantern{
-        right: 3px;
-        width: 66px;
-    }
-    .fauna--angler{
-        left: 3px;
-        width: 76px;
     }
 }
 
@@ -1263,7 +1204,6 @@ img{
 }
 
 @media print{
-    .sea-fauna,
     .swimmer,
     .bubbles,
     .burst-layer{
