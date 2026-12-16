@@ -1248,3 +1248,36 @@ img{
 .footer__credit a:hover{
     border-bottom-color: #fff;
 }
+
+/* سمك و سلحفاة: أجزاء مقصوصة على مفاصل حقيقية، ومقاسات مدروسة مع بعض:
+   القرش 350، القرش التاني 215، السلحفاة 200، السمك 170، وكله بيتصغر على الموبايل */
+.swimmer--clown{ width:170px; height:102.7px; }
+.swimmer--tang{ width:170px; height:88.4px; }
+.swimmer--bluefish{ width:170px; height:97.7px; }
+.swimmer--turtle{ width:200px; height:261.1px; opacity:0.8; }
+.swim-box,
+.swim-flip{ display:block; position:relative; width:100%; height:100%; }
+.swimmer--clown .swim-part,
+.swimmer--tang .swim-part,
+.swimmer--bluefish .swim-part,
+.swimmer--turtle .swim-part{ position:absolute; top:0; left:0; width:100%; height:auto; display:block; }
+.clown-body,
+.clown-tail{ transform-origin:66% 50%; }
+.tang-body,
+.tang-tail{ transform-origin:34% 48%; }
+.bluefish-body,
+.bluefish-tail{ transform-origin:72% 50%; }
+.turtle-body{ transform-origin:50% 50%; }
+.turtle-head{ transform-origin:52% 17%; }
+.turtle-fl{ transform-origin:30% 17%; }
+.turtle-fr{ transform-origin:70% 17%; }
+.turtle-rl{ transform-origin:30% 81%; }
+.turtle-rr{ transform-origin:70% 81%; }
+.turtle-tail{ transform-origin:51% 87%; }
+
+@media (max-width: 768px){
+    .swimmer--clown{ width:110px; height:66.5px; }
+    .swimmer--tang{ width:110px; height:57.2px; }
+    .swimmer--bluefish{ width:110px; height:63.2px; }
+    .swimmer--turtle{ width:125px; height:163.2px; }
+}
