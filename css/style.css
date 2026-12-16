@@ -1009,3 +1009,233 @@ img{
 .contact{
     padding-bottom: 70px;
 }
+
+/* ============================================================
+   Sea descent, added Dec 16, 2026
+   A small turtle marks how far down the page you are, bubbles
+   rise past it, and one quiet creature sits in each section.
+   Decorative only: no layout space, no clicks, no animation
+   when the visitor asked for reduced motion.
+   ============================================================ */
+
+.about,
+.services,
+.projects,
+.contact{
+    position: relative;
+}
+
+.sea{
+    position: fixed;
+    top: 0;
+    right: 10px;
+    width: 64px;
+    height: 100%;
+    z-index: 60;
+    pointer-events: none;
+}
+
+.sea__rig{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64px;
+    text-align: center;
+    transform: translate3d(0, 84px, 0);
+    will-change: transform;
+}
+
+.sea__turtle{
+    display: block;
+    width: 40px;
+    height: 30px;
+    margin: 0 auto;
+    opacity: 0.85;
+}
+
+.sea__readout{
+    margin-top: 2px;
+    line-height: 1.15;
+}
+
+.sea__label{
+    display: block;
+    font-size: 7px;
+    letter-spacing: 0.18em;
+    color: #00b7ff;
+    opacity: 0.55;
+}
+
+.sea__depth{
+    display: block;
+    font-size: 11px;
+    color: #00b7ff;
+    opacity: 0.9;
+    font-variant-numeric: tabular-nums;
+}
+
+.sea__bubbles{
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    height: 0;
+}
+
+.sea__bubbles span{
+    position: absolute;
+    bottom: 0;
+    right: 26px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #00b7ff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: seaRise 9s linear infinite;
+}
+
+.sea__bubbles span:nth-child(2){
+    right: 38px;
+    width: 3px;
+    height: 3px;
+    animation-duration: 12s;
+    animation-delay: 1.8s;
+}
+
+.sea__bubbles span:nth-child(3){
+    right: 20px;
+    width: 4px;
+    height: 4px;
+    animation-duration: 10s;
+    animation-delay: 3.4s;
+}
+
+.sea__bubbles span:nth-child(4){
+    right: 44px;
+    width: 2px;
+    height: 2px;
+    animation-duration: 14s;
+    animation-delay: 5.1s;
+}
+
+.sea__bubbles span:nth-child(5){
+    right: 31px;
+    width: 4px;
+    height: 4px;
+    animation-duration: 11s;
+    animation-delay: 6.7s;
+}
+
+@keyframes seaRise{
+    0%{
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+    15%{
+        opacity: 0.55;
+    }
+    75%{
+        opacity: 0.3;
+    }
+    100%{
+        transform: translate3d(-6px, -120px, 0);
+        opacity: 0;
+    }
+}
+
+.sea-fauna{
+    position: absolute;
+    z-index: 0;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.sea-fauna svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fauna--jelly{
+    top: 16%;
+    right: -22px;
+    width: 92px;
+}
+
+.fauna--squid{
+    bottom: 12%;
+    left: -26px;
+    width: 74px;
+}
+
+.fauna--lantern{
+    top: 42%;
+    right: -18px;
+    width: 96px;
+}
+
+.fauna--angler{
+    bottom: 14%;
+    left: -30px;
+    width: 110px;
+}
+
+@media (max-width: 768px){
+    .sea{
+        right: 4px;
+        width: 40px;
+    }
+    .sea__rig{
+        width: 40px;
+    }
+    .sea__turtle{
+        width: 28px;
+        height: 21px;
+    }
+    .sea__label{
+        font-size: 6px;
+    }
+    .sea__depth{
+        font-size: 9px;
+    }
+    .sea__bubbles span{
+        right: 16px;
+    }
+    .sea__bubbles span:nth-child(2){ right: 26px; }
+    .sea__bubbles span:nth-child(3){ right: 10px; }
+    .sea__bubbles span:nth-child(4){ right: 30px; }
+    .sea__bubbles span:nth-child(5){ right: 20px; }
+    .sea-fauna{
+        opacity: 0.13;
+    }
+    .fauna--jelly{
+        right: -18px;
+        width: 64px;
+    }
+    .fauna--squid{
+        left: -20px;
+        width: 54px;
+    }
+    .fauna--lantern{
+        right: -16px;
+        width: 66px;
+    }
+    .fauna--angler{
+        left: -22px;
+        width: 76px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sea__bubbles span{
+        animation: none;
+        opacity: 0;
+    }
+}
+
+@media print{
+    .sea,
+    .sea-fauna{
+        display: none;
+    }
+}
