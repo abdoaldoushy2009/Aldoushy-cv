@@ -211,7 +211,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var pointer = { x: -9999, y: -9999 };
 
     function size() {
-        return window.innerWidth < 700 ? 38 : 54;
+        return window.innerWidth < 700 ? 46 : 72;
     }
 
     function clamp() {
