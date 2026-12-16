@@ -2075,6 +2075,8 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         s.flip = s.dir > 0 ? -1 : 1;
         s.lastX = s.x;
         s.faceAcc = 0;
+        s.faceRun = 0;
+        s.faceRunSgn = 0;
         s.vx = s.dir * s.cruise;
         s.vy = 0;
         s.pitch = 0;
@@ -2140,9 +2142,16 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         // مش السرعة بس، عشان الدودج واللف والدفع (شبكة الأمان) ميعكسوش السمكة.
         var ddx = (typeof s.lastX === "number") ? s.x - s.lastX : 0;
         s.faceAcc = (s.faceAcc || 0) * 0.82 + ddx;
-        if (s.faceAcc > 1.0) s.flip = -1;
-        else if (s.faceAcc < -1.0) s.flip = 1;
         s.lastX = s.x;
+        if (s.faceAcc > 1.0) { s.flip = -1; s.faceRun = 0; }
+        else if (s.faceAcc < -1.0) { s.flip = 1; s.faceRun = 0; }
+        else if (Math.abs(s.faceAcc) > 0.22) {
+            // حركة أفقية بطيئة: بنستنى لحد ما الاتجاه يثبت، وبعدين نعدّل الوش
+            var sgn = s.faceAcc > 0 ? 1 : -1;
+            s.faceRun = (s.faceRunSgn === sgn) ? (s.faceRun || 0) + 1 : 1;
+            s.faceRunSgn = sgn;
+            if (s.faceRun > 20) { s.flip = sgn > 0 ? -1 : 1; s.faceRun = 0; }
+        } else { s.faceRun = 0; s.faceRunSgn = 0; }
         var speed = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
         var bob = Math.sin(s.phase) * (s.role === "hunter" ? 1.5 : 2.0);
         s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + (s.y + bob).toFixed(1) + "px,0) rotate(" + s.pitch.toFixed(2) + "deg) scale(" + (s.depth || 1).toFixed(3) + ")";
