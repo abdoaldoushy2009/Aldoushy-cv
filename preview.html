@@ -1357,6 +1357,320 @@ img{
     .anemone-part{ animation: none; }
 }
 
+/* ================= إضافات المشهد تحت الماء (معاينة) ================= */
+:root{ --deep: 0; --cx: 50%; --cy: 40%; }
+
+/* 11) الخلفية تغمق وتزرق مع النزول */
+body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(3,16,38,0.0) 0%, rgba(3,18,44,0.55) 45%, rgba(2,12,32,0.92) 100%);
+    opacity: var(--deep, 0);
+    transition: opacity 0.25s linear;
+}
+
+/* 1) كاوستيك: إضاءة ماء متحركة */
+.sea-caustics{
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.5;
+    mix-blend-mode: screen;
+}
+.caustic{
+    position: absolute;
+    inset: -20%;
+    background-repeat: repeat;
+    background-size: 320px 320px;
+    filter: blur(3px);
+    will-change: transform;
+}
+.caustic.c1{
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(140,220,255,0.20) 0 12%, rgba(140,220,255,0) 42%),
+        radial-gradient(circle at 70% 65%, rgba(120,200,255,0.16) 0 10%, rgba(120,200,255,0) 38%);
+    transform: translate3d(calc((var(--cx) - 50%) * 0.06), calc((var(--cy) - 50%) * 0.06), 0);
+    animation: causticDrift 19s ease-in-out infinite alternate;
+}
+.caustic.c2{
+    background-image:
+        radial-gradient(circle at 55% 20%, rgba(90,190,255,0.14) 0 9%, rgba(90,190,255,0) 36%),
+        radial-gradient(circle at 30% 80%, rgba(160,235,255,0.12) 0 8%, rgba(160,235,255,0) 34%);
+    background-size: 260px 260px;
+    transform: translate3d(calc((var(--cx) - 50%) * -0.09), calc((var(--cy) - 50%) * -0.09), 0);
+    animation: causticDrift2 27s ease-in-out infinite alternate;
+}
+@keyframes causticDrift{
+    from{ background-position: 0 0, 40px 60px; }
+    to{ background-position: 120px 90px, -60px 20px; }
+}
+@keyframes causticDrift2{
+    from{ background-position: 0 0, 20px 30px; }
+    to{ background-position: -140px 70px, 90px -40px; }
+}
+
+/* 8) أشعة ضوء من فوق */
+.sea-rays{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.55;
+}
+.ray{
+    position: absolute;
+    top: -12vh;
+    width: 110px;
+    height: 82vh;
+    background: linear-gradient(180deg, rgba(190,235,255,0.20) 0%, rgba(190,235,255,0.06) 45%, rgba(190,235,255,0) 100%);
+    filter: blur(9px);
+    transform-origin: top center;
+    animation: raySway 14s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+}
+.ray.r1{ left: 8%;  transform: rotate(9deg);  animation-duration: 13s; }
+.ray.r2{ left: 26%; transform: rotate(-6deg); animation-duration: 17s; opacity: 0.8; }
+.ray.r3{ left: 48%; transform: rotate(12deg); animation-duration: 21s; width: 150px; }
+.ray.r4{ left: 68%; transform: rotate(-9deg); animation-duration: 15s; opacity: 0.7; }
+.ray.r5{ left: 86%; transform: rotate(7deg);  animation-duration: 19s; }
+@keyframes raySway{
+    from{ opacity: 0.35; }
+    to{ opacity: 0.85; }
+}
+
+/* 10) ثلج بحري */
+.sea-snow{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.flake{
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: -10px;
+    width: var(--s, 2px);
+    height: var(--s, 2px);
+    border-radius: 50%;
+    background: rgba(226,248,255,0.55);
+    animation: snowRise var(--d, 24s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+@keyframes snowRise{
+    from{ transform: translate3d(0, 0, 0); opacity: 0; }
+    10%{ opacity: 0.75; }
+    90%{ opacity: 0.5; }
+    to{ transform: translate3d(var(--drift, 0px), -104vh, 0); opacity: 0; }
+}
+
+/* 7) حوت بعيد */
+.sea-whale{
+    position: fixed;
+    top: 34%;
+    left: -40vw;
+    width: 38vw;
+    min-width: 260px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    animation: whaleCross 64s linear infinite;
+    animation-delay: 6s;
+}
+.whale-body{
+    display: block;
+    width: 100%;
+    height: 9vw;
+    min-height: 60px;
+    background: linear-gradient(180deg, rgba(120,170,210,0.30), rgba(70,120,170,0.16));
+    clip-path: polygon(0% 62%, 10% 46%, 30% 34%, 52% 30%, 70% 34%, 84% 44%, 92% 40%, 100% 30%, 96% 52%, 88% 62%, 70% 70%, 44% 74%, 22% 72%, 8% 68%);
+    filter: blur(1.5px);
+}
+@keyframes whaleCross{
+    0%{ transform: translate3d(0, 0, 0); opacity: 0; }
+    4%{ opacity: 0.5; }
+    46%{ opacity: 0.5; }
+    52%{ opacity: 0; }
+    100%{ transform: translate3d(150vw, -3vh, 0); opacity: 0; }
+}
+
+/* 12) طحالب تحت */
+.sea-weed{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 170px;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.blade{
+    position: absolute;
+    left: var(--x, 10%);
+    bottom: -6px;
+    width: 9px;
+    height: var(--h, 70px);
+    background: linear-gradient(180deg, rgba(70,170,130,0.42), rgba(20,80,70,0.12));
+    border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+    transform-origin: bottom center;
+    animation: weedSway var(--d, 6s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+@keyframes weedSway{
+    from{ transform: rotate(-7deg) skewX(4deg); }
+    to{ transform: rotate(8deg) skewX(-5deg); }
+}
+
+/* 9) عدّاد العمق */
+.depth-meter{
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(160,220,255,0.35);
+    color: rgba(200,235,255,0.75);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+.depth-num{ font-size: 15px; font-weight: 700; color: #bfe9ff; }
+.depth-lbl{ font-size: 9px; text-transform: uppercase; opacity: 0.6; }
+
+/* 2) فرقعة الفقاعة */
+.bubble{ pointer-events: auto; cursor: pointer; }
+.pop-ring{
+    position: fixed;
+    z-index: 5;
+    border-radius: 50%;
+    border: 2px solid rgba(220,248,255,0.9);
+    pointer-events: none;
+    animation: popRing 0.45s ease-out forwards;
+}
+@keyframes popRing{
+    from{ transform: scale(0.5); opacity: 0.95; }
+    to{ transform: scale(2.1); opacity: 0; }
+}
+
+/* 14) أثر الفأرة */
+.sea-trail{
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+.ptr-bubble{
+    position: absolute;
+    width: var(--s, 6px);
+    height: var(--s, 6px);
+    border-radius: 50%;
+    border: 1px solid rgba(190,235,255,0.85);
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), rgba(160,220,255,0.15));
+    animation: ptrRise 1.5s ease-out forwards;
+}
+@keyframes ptrRise{
+    from{ transform: translate3d(0,0,0) scale(0.7); opacity: 0.9; }
+    to{ transform: translate3d(var(--dx, 0px), -70px, 0) scale(1.15); opacity: 0; }
+}
+
+/* 13) لمعان خفيف للسمك في الجزء الغامق */
+body.is-deep .swimmer{
+    filter: drop-shadow(0 0 5px rgba(130,225,255,0.55)) drop-shadow(0 0 13px rgba(60,180,255,0.22));
+}
+
+/* 5) زرار الصوت */
+.sound-btn{
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 6;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(170,225,255,0.45);
+    background: rgba(8,26,46,0.72);
+    color: #cfeeff;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.sound-btn:hover{ transform: scale(1.06); }
+.sound-btn .snd-off{ display: none; }
+.sound-btn.is-off{ opacity: 0.6; }
+.sound-btn.is-off::after{
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: rgba(220,245,255,0.9);
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 640px){
+    .sea-whale{ width: 62vw; }
+    .ray{ width: 70px; }
+    .depth-meter{ right: 6px; font-size: 10px; }
+    .depth-num{ font-size: 13px; }
+    .blade{ width: 7px; }
+    body.is-deep .swimmer{
+        filter: drop-shadow(0 0 4px rgba(130,225,255,0.45));
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .caustic, .ray, .flake, .sea-whale, .blade{ animation: none !important; }
+}
+
+/* 6) صخور صغيرة تحت، الكائنات بتستخبى وراها */
+.reef{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 132px;
+    z-index: -1;
+    pointer-events: none;
+}
+.rock{
+    position: absolute;
+    bottom: -18px;
+    display: block;
+    background: linear-gradient(180deg, #1b2b34 0%, #12202a 55%, #0b1620 100%);
+    border-radius: 46% 54% 0 0 / 62% 58% 0 0;
+    box-shadow: inset 0 6px 14px rgba(140,210,235,0.10);
+}
+.rock.r1{ left: 2%;  width: 190px; height: 96px; }
+.rock.r2{ left: 22%; width: 130px; height: 62px; border-radius: 52% 48% 0 0 / 70% 60% 0 0; }
+.rock.r3{ left: 46%; width: 230px; height: 116px; }
+.rock.r4{ left: 74%; width: 165px; height: 78px; }
+@media (max-width: 640px){
+    .reef{ height: 104px; }
+    .rock.r1{ width: 130px; height: 74px; }
+    .rock.r2{ width: 96px; height: 50px; }
+    .rock.r3{ width: 150px; height: 88px; }
+    .rock.r4{ width: 110px; height: 60px; }
+}
+
 </style>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -1420,6 +1734,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 
     <!-- فقاعات كرتونية تصعد في الصفحة كلها -->
+    <!-- صخور صغيرة تحت: التانج بيستخبى وراها زي الحقيقة -->
+    <div class="reef" id="reef" aria-hidden="true">
+        <span class="rock r1"></span>
+        <span class="rock r2"></span>
+        <span class="rock r3"></span>
+        <span class="rock r4"></span>
+    </div>
     <div class="bubbles" id="bubbles" aria-hidden="true">
         <span class="bubble" style="--x:5%;--y:72%;--s:26px;--d:32s;--delay:-2s;--sway:26px"></span>
         <span class="bubble" style="--x:14%;--y:38%;--s:16px;--d:26s;--delay:-9s;--sway:-18px"></span>
@@ -2013,6 +2334,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     var dbg = (window.__seaDebug = window.__seaDebug || { escapes: [] });
     var headerBox = null;
     var plantEl = document.querySelector(".anemone");
+    var reefEl = document.getElementById("reef");
     var plantBox = null;
     var last = 0;
     var raf = 0;
@@ -2115,7 +2437,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
             flip: 1, pitch: 0, phase: 0, bite: 0, hide: 0, hideCool: 0, hideLock: false, inCoral: false, giveUp: 0, pointerChase: false,
             burst: 120, accel: 260, turn: 1.4, dodge: 0, dodgeCool: 0,
             react: 0, cstart: 0, burstT: 0, commit: 0, coast: Math.random() * 1.15, escapeAng: 0,
-            spec: spec, sp: SPEC[spec], homeX: 0, homeY: 0, deadT: 0, deadCool: 0, roll: 0, sharkDPrev: 1e9
+            look: 0, scrollBoost: 0, schoolOff: 0, hidReef: false, spec: spec, sp: SPEC[spec], homeX: 0, homeY: 0, deadT: 0, deadCool: 0, roll: 0, sharkDPrev: 1e9
         };
         sprites.push(s);
     }
@@ -2199,6 +2521,12 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 s.yHome = top + Math.random() * (bottomT - top);
             }
 
+            if (s.role === "hunter") {
+                // سرعة السكرول بتزوّد سرعة القرش
+                var sv2 = window.__seaScrollV || 0;
+                s.scrollBoost = Math.min(1.25, sv2 / 55);
+                if (s.look > 0) s.look -= dt;
+            }
             if (s.role === "prey") {
                 // هروب حقيقي زي اللي في الأبحاث: زمن رد فعل قصير، بعدها C-start
                 // (انحناءة سريعة) بزاوية ~60 درجة بعيد عن اتجاه القرش، وبعدها
@@ -2238,7 +2566,29 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                     if (s.react <= 0) {
                         var sv = nearShark ? Math.atan2(nearShark.vy, nearShark.vx) : 0;
                         var side = (nearShark && cy < (nearShark.y + nearShark.h / 2)) ? -1 : 1;
-                        if (s.sp.homeR < 9000) {
+                        if (s.sp.dead && reefEl) {
+                            // التانج بيدور على الغطا: يهرب ناحية الصخور
+                            var rb = reefEl.getBoundingClientRect();
+                            var rcx = Math.max(rb.left + 40, Math.min(rb.right - 40, cx));
+                            if (Math.abs(rcx - cx) < 460) {
+                                s.escapeAng = Math.atan2((rb.top + 26) - cy, rcx - cx);
+                                s.cstart = 0.06;
+                                s.burstT = s.sp.burstT * 0.9;
+                                s.dir = Math.cos(s.escapeAng) > 0 ? 1 : -1;
+                                s.dodgeCool = 1.0;
+                                s.react = 0;
+                                if (dbg.escapes.length > 60) dbg.escapes.shift();
+                                dbg.escapes.push({
+                                    fish: s.el.id, latencyMs: Math.round((s.reactPlan || 0) * 1000),
+                                    angleOffHeading: Math.round(Math.abs(Math.atan2(Math.sin(s.escapeAng - sv), Math.cos(s.escapeAng - sv))) * 180 / Math.PI),
+                                    gapPx: Math.round(sharkNear), sharkLen: Math.round(nearShark ? nearShark.w : 0), to: "reef"
+                                });
+                                s.hidReef = true;
+                            }
+                        }
+                        if (s.hidReef) {
+                            s.hidReef = false;
+                        } else if (s.sp.homeR < 9000) {
                             // الشقائق مش بتجري في البحر المفتوح: بترجع لبيتها (شقائق النعمان)
                             s.escapeAng = Math.atan2(s.homeY - cy, s.homeX - cx);
                             if (Math.abs(Math.atan2(Math.sin(s.escapeAng - sv), Math.cos(s.escapeAng - sv))) < 0.6) {
@@ -2355,7 +2705,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 var curAng = Math.atan2(s.vy, s.vx);
                 var wantAng = Math.atan2((chY + s.h / 2) - cy, (chX + s.w / 2) - cx);
                 var diff = Math.atan2(Math.sin(wantAng - curAng), Math.cos(wantAng - curAng));
-                var maxTurn = (s.commit > 0 ? 0 : s.turn) * dt;
+                var maxTurn = (s.commit > 0 ? 0 : s.turn) * (s.look > 0 ? 1.6 : 1) * dt;
                 var ang = curAng + Math.max(-maxTurn, Math.min(maxTurn, diff));
                 if (s.dir > 0) ang = Math.max(-1.0, Math.min(1.0, ang));
                 else ang = Math.PI + Math.max(-1.0, Math.min(1.0, Math.atan2(Math.sin(ang - Math.PI), Math.cos(ang - Math.PI))));
@@ -2366,9 +2716,15 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 s.inCoral = false;
             } else {
                 var coastMul = 1;
-                if (s.role === "prey" && s.sp.homeR < 9000) {
+                if (s.sp.homeR < 9000) {
                     // سمكة ملازمة لبيتها: لو بعدت عن بيتها بترجع ناحيته
                     if (Math.abs(s.x - s.homeX) > s.sp.homeR) s.dir = (s.homeX > s.x) ? 1 : -1;
+                }
+                if (s.sp.dead && pointerLive) {
+                    // التانج بيمشي في سرب ورا المؤشر
+                    var sxp = pointer.x + (s.schoolOff || 0);
+                    if (Math.abs(sxp - cx) > 90) s.dir = (sxp > cx) ? 1 : -1;
+                    s.yTarget = Math.max(top + 20, Math.min(H - s.h - 20, pointer.y - 40));
                 }
                 if (s.role === "prey") {
                     s.coast = (s.coast || 0) + dt;
@@ -2383,7 +2739,7 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
                 s.inCoral = false;
             }
             // سرعة محدودة: السمكة أسرع من القرش دايماً
-            var vmax = s.role === "hunter" ? s.burst
+            var vmax = s.role === "hunter" ? s.burst * (1 + (s.scrollBoost || 0) * 0.55)
                 : (s.role === "prey" ? ((s.cstart > 0 || s.burstT > 0) ? s.burst * 2.4 : s.burst) : s.cruise * 1.1);
             var vmag = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
             if (vmag > vmax) { s.vx = s.vx / vmag * vmax; s.vy = s.vy / vmag * vmax; }
@@ -2482,6 +2838,21 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
         pointer.on = false;
     }, { passive: true });
 
+    // 15) دوس على القرش يلف ويبص عليك
+    document.addEventListener("click", function (e) {
+        for (var i = 0; i < sprites.length; i++) {
+            var s = sprites[i];
+            if (s.role !== "hunter") continue;
+            var b = s.el.getBoundingClientRect();
+            if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom) {
+                s.look = 1.6;
+                s.bite = 0;
+                s.el.classList.remove("is-biting");
+                break;
+            }
+        }
+    });
+
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", function () { updateHeader(); updateCoral(); }, { passive: true });
 
@@ -2492,6 +2863,220 @@ document.getElementById("Contact_nav").addEventListener("click", function (event
     measure();
     if (reduce.matches) return;
     schedule();
+})();
+
+</script>
+    <script>
+// إضافات المشهد تحت الماء: إضاءة، أشعة، ثلج بحري، حوت، عدّاد عمق، طحالب،
+// فقاعات بتفرقع، أثر الفأرة، لمعان، وصوت بحر مع زرار كتم.
+(function () {
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var isPhone = window.matchMedia("(max-width: 640px)");
+    var W = window.innerWidth, H = window.innerHeight;
+    var root = document.documentElement;
+
+    function el(tag, cls, parent, css) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (css) n.setAttribute("style", css);
+        if (parent) parent.appendChild(n);
+        return n;
+    }
+
+    // ---------- 1) إضاءة الماء المتحركة (caustics) ----------
+    var caustics = el("div", "sea-caustics", document.body);
+    el("span", "caustic c1", caustics);
+    el("span", "caustic c2", caustics);
+
+    // ---------- 8) أشعة الضوء من فوق ----------
+    var rays = el("div", "sea-rays", document.body);
+    for (var i = 0; i < 5; i++) {
+        el("span", "ray r" + (i + 1), rays);
+    }
+
+    // ---------- 10) ثلج بحري ----------
+    var snow = el("div", "sea-snow", document.body);
+    var snowCount = isPhone.matches ? 18 : 34;
+    for (var s = 0; s < snowCount; s++) {
+        var sz = (1.4 + Math.random() * 2.6).toFixed(1);
+        el("span", "flake", snow,
+            "--x:" + (Math.random() * 100).toFixed(1) + "%;" +
+            "--s:" + sz + "px;" +
+            "--d:" + (16 + Math.random() * 22).toFixed(1) + "s;" +
+            "--delay:-" + (Math.random() * 30).toFixed(1) + "s;" +
+            "--drift:" + (Math.random() * 80 - 40).toFixed(0) + "px");
+    }
+
+    // ---------- 7) حوت بعيد ----------
+    var whale = el("div", "sea-whale", document.body);
+    el("span", "whale-body", whale);
+
+    // ---------- 12) طحالب تحت ----------
+    var weed = el("div", "sea-weed", document.body);
+    var blades = isPhone.matches ? 7 : 12;
+    for (var b = 0; b < blades; b++) {
+        el("span", "blade", weed,
+            "--x:" + (4 + b * (92 / blades) + Math.random() * 3).toFixed(1) + "%;" +
+            "--h:" + (46 + Math.random() * 90).toFixed(0) + "px;" +
+            "--d:" + (4.5 + Math.random() * 3).toFixed(1) + "s;" +
+            "--delay:-" + (Math.random() * 5).toFixed(1) + "s");
+    }
+
+    // ---------- 9) عدّاد العمق ----------
+    var meter = el("div", "depth-meter", document.body);
+    var meterNum = el("span", "depth-num", meter);
+    meterNum.textContent = "0 m";
+    el("span", "depth-lbl", meter).textContent = "depth";
+
+    // ---------- 2) الفقاعات بتفرقع لما تدوس عليها ----------
+    var bubbles = document.querySelectorAll(".bubble");
+    for (var k = 0; k < bubbles.length; k++) {
+        bubbles[k].addEventListener("click", function (e) {
+            e.stopPropagation();
+            popBubble(this);
+        });
+    }
+    function popBubble(node) {
+        if (!node) return;
+        var r = node.getBoundingClientRect();
+        if (!r.width) return;
+        var ring = document.createElement("span");
+        ring.className = "pop-ring";
+        ring.style.left = (r.left + r.width / 2 - r.width) + "px";
+        ring.style.top = (r.top + r.height / 2 - r.height) + "px";
+        ring.style.width = (r.width * 2) + "px";
+        ring.style.height = (r.height * 2) + "px";
+        document.body.appendChild(ring);
+        window.setTimeout(function () { ring.remove(); }, 480);
+        // الفقاعة تختفي لحظة وبعدين ترجع تكمل صعودها
+        node.style.visibility = "hidden";
+        window.setTimeout(function () { node.style.visibility = ""; }, 1100);
+    }
+
+    // ---------- 14) أثر فقاعات ورا الفأرة ----------
+    var trail = el("div", "sea-trail", document.body);
+    var lastT = 0;
+    window.addEventListener("pointermove", function (e) {
+        var now = performance.now();
+        if (now - lastT < 90) return;
+        lastT = now;
+        if (trail.childElementCount > 26) return;
+        var d = el("span", "ptr-bubble", trail,
+            "left:" + (e.clientX - 4) + "px;top:" + (e.clientY - 4) + "px;" +
+            "--s:" + (4 + Math.random() * 7).toFixed(1) + "px;" +
+            "--dx:" + (Math.random() * 24 - 12).toFixed(0) + "px");
+        window.setTimeout(function () { d.remove(); }, 1500);
+    }, { passive: true });
+
+    // ---------- 1+3) الكاوستيك بيتحرك مع الفأرة، والقرش مع السكرول ----------
+    var ptrX = 0.5, ptrY = 0.5, curX = 0.5, curY = 0.5;
+    window.addEventListener("pointermove", function (e) {
+        ptrX = e.clientX / Math.max(1, W);
+        ptrY = e.clientY / Math.max(1, H);
+    }, { passive: true });
+
+    // ---------- 11) الخلفية تغمق وتزرق مع النزول + 13) لمعان ----------
+    var maxScroll = 1;
+    var scrollDepth = 0;
+    function readScroll() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        maxScroll = Math.max(1, (document.documentElement.scrollHeight - window.innerHeight));
+        scrollDepth = Math.min(1, y / maxScroll);
+        var m = Math.round(scrollDepth * 60);
+        meterNum.textContent = m + " m";
+        root.style.setProperty("--deep", scrollDepth.toFixed(3));
+        document.body.classList.toggle("is-deep", scrollDepth > 0.35);
+        window.__seaScrollV = Math.abs(y - (window.__seaLastY || 0));
+        window.__seaLastY = y;
+    }
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", function () {
+        W = window.innerWidth; H = window.innerHeight; readScroll();
+    });
+    readScroll();
+
+    // ---------- 5) صوت بحر + زرار كتم ----------
+    var btn = el("button", "sound-btn", document.body);
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Sound on or off");
+    btn.innerHTML = '<span class="snd-on">&#9834;</span><span class="snd-off">&#9834;</span>';
+    var audio = null, muted = true;
+
+    function buildAudio() {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        var ctx = new Ctx();
+        var master = ctx.createGain();
+        master.gain.value = 0.0;
+        master.connect(ctx.destination);
+
+        // ضجيج منخفض = مية
+        var len = ctx.sampleRate * 4;
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        var lastV = 0;
+        for (var i = 0; i < len; i++) {
+            var white = Math.random() * 2 - 1;
+            lastV = (lastV + 0.02 * white) / 1.02;
+            data[i] = lastV * 3.2;
+        }
+        var noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        noise.loop = true;
+        var lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 480;
+        var hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 60;
+        var g = ctx.createGain();
+        g.gain.value = 0.5;
+        noise.connect(hp); hp.connect(lp); lp.connect(g); g.connect(master);
+        noise.start();
+
+        // نغمة منخفضة بطيئة = عمق
+        var osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = 62;
+        var og = ctx.createGain();
+        og.gain.value = 0.05;
+        var lfo = ctx.createOscillator();
+        lfo.frequency.value = 0.07;
+        var lfoGain = ctx.createGain();
+        lfoGain.gain.value = 0.035;
+        lfo.connect(lfoGain); lfoGain.connect(og.gain);
+        osc.connect(og); og.connect(master);
+        osc.start(); lfo.start();
+
+        return { ctx: ctx, master: master };
+    }
+
+    btn.addEventListener("click", function () {
+        if (!audio) audio = buildAudio();
+        if (!audio) { btn.classList.add("is-off"); return; }
+        if (audio.ctx.state === "suspended") audio.ctx.resume();
+        muted = !muted;
+        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+        audio.master.gain.linearRampToValueAtTime(muted ? 0 : 0.16, audio.ctx.currentTime + 0.6);
+        btn.classList.toggle("is-off", muted);
+        btn.setAttribute("aria-pressed", muted ? "false" : "true");
+    });
+    btn.classList.add("is-off");
+
+    // ---------- حلقة رسم خفيفة للكاوستيك ----------
+    var tick = 0;
+    function loop() {
+        tick += 1;
+        curX += (ptrX - curX) * 0.06;
+        curY += (ptrY - curY) * 0.06;
+        if (tick % 3 === 0) {
+            root.style.setProperty("--cx", (curX * 100).toFixed(2) + "%");
+            root.style.setProperty("--cy", (curY * 100).toFixed(2) + "%");
+        }
+        window.requestAnimationFrame(loop);
+    }
+    if (!reduce.matches) window.requestAnimationFrame(loop);
 })();
 
 </script>
